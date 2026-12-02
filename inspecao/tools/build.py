@@ -43,7 +43,7 @@ for old, new, why in PATCHES:
 out = orig
 # 1) fontes: Barlow -> Public Sans / Bricolage Grotesque (só no CSS e no link)
 out = out.replace('family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700',
-                  'family=Public+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800')
+                  'family=Public+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800')
 head, body = out.split('<body>', 1)
 head = head.replace('"Barlow Condensed"', '"Bricolage Grotesque"').replace('"Barlow"', '"Public Sans"')
 # 2) CSS do Design System depois do CSS original

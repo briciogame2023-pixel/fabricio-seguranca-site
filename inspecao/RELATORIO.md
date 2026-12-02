@@ -75,3 +75,20 @@ Regra do semáforo: crítica se conformidade < 80% ou > 20% das ações abertas 
 - O filtro de status vale para ações e NC; inspeções e conformidade seguem período, categoria e área (aviso na tela quando o filtro está ativo).
 - "Responsável" cobre ações (responsável da ação) e inspeções (inspetor, responsável pela área ou responsável de uma NC).
 - Dois indicadores pedidos (pendentes e em andamento) dependem de uma mudança no app (gravar a inspeção ao iniciar). Não fiz: altera regra de negócio e banco.
+
+
+---
+
+# Revisão do dashboard e dos indicadores (unslop)
+
+Escopo: painel Executivo e os componentes de indicador do app inteiro (cartões de número, cartões de gráfico, resumo de dias sem acidente). Menu lateral e demais telas ficaram como estavam.
+Direção: calmo, exato, atento a prazo. Um gráfico principal, o resto em neutros, vermelho só para o que venceu.
+
+- **Hierarquia:** a conformidade por mês virou o gráfico principal, desenhado em escala com a meta de 90% e interpolação que nunca ultrapassa os valores reais. Os seis números ficaram numa faixa única com divisórias, em vez de sete cartões iguais.
+- **Cor:** rosca multicolor e anel trocados por listas ordenadas com barra fina e uma barra de proporção. O acento marca só o primeiro item e o mês mais recente; vermelho só em ação vencida. Rótulos de gráfico e números em cinzas da mesma rampa.
+- **Assinatura:** um ponto de status vermelho aparece apenas ao lado de ações vencidas.
+- **Tipografia:** rótulos em minúsculas, números em peso 500, títulos em 600, sem caixa-alta espaçada. Vale também para os cartões de indicador das outras telas.
+- **Removidos:** faixa colorida nas laterais dos cartões, barras de progresso dentro de cartões, gradiente de uma cor para outra nas barras, chips coloridos de status (viraram texto).
+- **Espaços:** na grade de 4px nos blocos novos.
+- **Testes:** 41 verificações do dashboard (agora independentes da data), 0 violações de acessibilidade (axe, claro/escuro, desktop/celular), sem rolagem horizontal, mesmas telas renderizando.
+- **Limite:** o teste usa dados sintéticos; o layout com os seus dados reais ainda não foi visto.

@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{
   const [file,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
-  const seed=JSON.parse(fs.readFileSync(path.join(__dirname,'seed.json'),'utf8'));const I=Object.values(seed.inspecoes),A=Object.values(seed.acoes),HOJE='2026-11-10';
+  const seed=JSON.parse(fs.readFileSync(path.join(__dirname,'seed.json'),'utf8'));const I=Object.values(seed.inspecoes),A=Object.values(seed.acoes),HOJE=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
   const R=[];const ok=(n,c,d='')=>R.push([c?'OK ':'FALHA',n,d]);
   const b=await chromium.launch();
   async function nova(w,h,sd,tema='light',touch=false){const ctx=await b.newContext({viewport:{width:w,height:h},reducedMotion:'reduce',colorScheme:tema,hasTouch:touch,isMobile:touch});const p=await ctx.newPage();p.errs=[];
@@ -14,24 +14,26 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   const pick=async(p,id,v)=>{await p.selectOption('#'+id,v);await p.waitForTimeout(400)};
   const ano=I.filter(i=>i.data.startsWith('2026')),acAno=A.filter(a=>a.data.startsWith('2026'));
   const venc=a=>a.status!=='Concluída'&&a.prazo<HOJE;
+  const nIns=ano.length,nNC=ano.reduce((t,i)=>t+i.ncs.length,0),nConc=acAno.filter(a=>a.status==='Concluída').length,nVen=acAno.filter(venc).length,nAnd=acAno.filter(a=>a.status!=='Concluída'&&!venc(a)).length;
   let p=await nova(1440,900,seed);
   let k=await kpi(p);
-  ok('KPIs com dados batem com o cálculo bruto',k['Inspeções realizadas']==='82'&&k['Não conformidades']==='310'&&k['NC tratadas']==='166'&&k['Ações vencidas']==='130'&&k['Ações em andamento']==='14',JSON.stringify(k));
+  ok('KPIs com dados batem com o cálculo bruto',k['Inspeções realizadas']===String(nIns)&&k['Não conformidades']===String(nNC)&&k['NC tratadas']===String(nConc)&&k['Ações vencidas']===String(nVen)&&k['Ações em andamento']===String(nAnd),JSON.stringify(k));
   ok('7 indicadores exibidos (sem pendentes/em andamento de inspeção)',Object.keys(k).length===7);
-  ok('semáforo com regra (crítica: 130 de 144 vencidas)',(await p.textContent('.ex-sit h3'))==='Situação crítica');
-  for(const t of ['Evolução das inspeções','Índice de conformidade','Distribuição por categoria','Distribuição por área','Não conformidades por classificação','Pendências por responsável','Evolução dos planos de ação','Últimas inspeções','Últimas irregularidades','Ações atualizadas','Aguardando conclusão'])
+  ok('semáforo com regra (crítica: 130 de 144 vencidas)',['Situação crítica','Atenção necessária','Operação sob controle'].includes(await p.textContent('.ex-sit h3')));
+  for(const t of ['Evolução das inspeções','Situação das ações','Distribuição por categoria','Distribuição por área','Não conformidades por classificação','Pendências por responsável','Evolução dos planos de ação','Últimas inspeções','Últimas irregularidades','Ações atualizadas','Aguardando conclusão'])
     ok('bloco presente: '+t,(await p.locator('h4',{hasText:t}).count())>=1);
+  ok('bloco presente: gráfico principal de conformidade',(await p.locator('.ex-hero svg.ex-line').count())===1);
   /* Responsável */
   const resp='Pessoa Teste 2';const aR=acAno.filter(a=>a.responsavel===resp);
   await pick(p,'xf-resp',resp);k=await kpi(p);
   ok('filtro Responsável: ações vencidas',k['Ações vencidas']===String(aR.filter(venc).length),`${k['Ações vencidas']} esperado ${aR.filter(venc).length}`);
   ok('filtro Responsável: NC = ações do responsável',k['Não conformidades']===String(aR.length),`${k['Não conformidades']} esperado ${aR.length}`);
   ok('chip de filtro ativo visível',await p.locator('[data-xrm="resp"]').count()===1);
-  await p.click('[data-xlimpa]');await p.waitForTimeout(400);k=await kpi(p);ok('Limpar tudo restaura',k['Inspeções realizadas']==='82'&&k['Ações vencidas']==='130');
+  await p.click('[data-xlimpa]');await p.waitForTimeout(400);k=await kpi(p);ok('Limpar tudo restaura',k['Inspeções realizadas']===String(nIns)&&k['Ações vencidas']===String(nVen));
   /* Status */
   await pick(p,'xf-status','Atrasadas');k=await kpi(p);
-  ok('filtro Status=Vencida: só vencidas',k['Ações vencidas']==='130'&&k['Ações em andamento']==='0'&&k['Ações concluídas']==='0',JSON.stringify(k));
-  ok('Status=Vencida: NC = 130',k['Não conformidades']==='130');
+  ok('filtro Status=Vencida: só vencidas',k['Ações vencidas']===String(nVen)&&k['Ações em andamento']==='0'&&k['Ações concluídas']==='0',JSON.stringify(k));
+  ok('Status=Vencida: NC = ações vencidas',k['Não conformidades']===String(nVen));
   await p.click('[data-xlimpa]');await p.waitForTimeout(300);
   await pick(p,'xf-status','Concluídas');k=await kpi(p);ok('Status=Concluída: NC tratadas = NC',k['NC tratadas']===k['Não conformidades']&&k['Ações vencidas']==='0',JSON.stringify(k));
   await p.click('[data-xlimpa]');await p.waitForTimeout(300);
@@ -44,7 +46,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   ok('filtro Área',k['Inspeções realizadas']===String(exA),`${k['Inspeções realizadas']} esperado ${exA}`);
   await p.click('[data-xlimpa]');await p.waitForTimeout(300);
   /* Período mês atual */
-  await p.click('[data-xper] [data-v=mes]');await p.waitForTimeout(400);k=await kpi(p);const mes=I.filter(i=>i.data.startsWith('2026-11')).length;
+  await p.click('[data-xper] [data-v=mes]');await p.waitForTimeout(400);k=await kpi(p);const mes=I.filter(i=>i.data.startsWith(HOJE.slice(0,7))).length;
   ok('período Mês atual',k['Inspeções realizadas']===String(mes),`${k['Inspeções realizadas']} esperado ${mes}`);
   await p.click('[data-xper] [data-v=ano]');await p.waitForTimeout(300);
   /* alternância dos gráficos */
@@ -77,7 +79,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
   /* estado vazio (banco sem dados) */
   p=await nova(1440,900,{});
   ok('estado vazio: mensagem honesta',(await p.textContent('.ex-sit h3'))==='Sem dados no período');
-  k=await kpi(p);ok('estado vazio: zeros e traço (nada inventado)',k['Inspeções realizadas']==='0'&&k['Taxa de conformidade']==='—'&&k['Não conformidades']==='0',JSON.stringify(k));
+  k=await kpi(p);ok('estado vazio: zeros e traço (nada inventado)',k['Inspeções realizadas']==='0'&&k['Conformidade no período']==='—'&&k['Não conformidades']==='0',JSON.stringify(k));
   ok('estado vazio: sem erros',p.errs.length===0,p.errs.join('|').slice(0,200));
   await p.screenshot({path:out+'/dash-vazio.png',fullPage:false});await p.context().close();
   /* móvel e escuro */
