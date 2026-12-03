@@ -133,3 +133,19 @@ Decisões do dono: menu sólido no lugar do vidro; publicar sobre o artefato exi
 - Testado com dados sintéticos e login simulado; fluxos reais com os dados da empresa não foram vistos.
 - Textos dentro de gráficos SVG (feitos pelo JavaScript do app) mantêm os tamanhos originais.
 - A lógica, as permissões, o banco e a ordem das telas não foram alterados.
+
+
+---
+
+# Menu e botões em vidro (pedido do dono, 03/12)
+
+Troca do menu sólido pelo efeito de vidro ("glass", estilo Expo/iOS) no **menu e nos botões**; cartões e conteúdo continuam planos.
+Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservado na aba Detalhado).
+
+- **Menu:** lateral flutuante em vidro no computador (recolhível), cápsula flutuante em vidro no celular, cabeçalho e trilha translúcidos, popover, busca (Ctrl+K) e diálogos em vidro.
+- **Botões:** primário em verde-lima translúcido; secundário em vidro neutro; abas, filtros e respostas do questionário com o mesmo visual **sem desfoque** (para a tela não pesar).
+- **Ajustes:** tudo nas variáveis `--glass-*` em `design/componentes.css`. Sem suporte a desfoque, ou com "reduzir transparência" ligado, cai para sólido.
+- **Aba Detalhado (Dala):** o menu e o cabeçalho passam para o tema escuro quando ela está aberta, para combinar com o painel preto.
+- **Contraste:** o botão primário é 94% opaco (a 74% falhava o mínimo de 4,5:1 sobre fundo preto).
+- **Testes:** 25 de 25 nas interações, 41 de 41 no dashboard, sem violações de acessibilidade além da etiqueta de cor das Etiquetas SIM, sem estouro de tela.
+- **Decisão pendente:** o Painel geral em estilo Dala (fundo preto, botão roxo) convive com o Executivo; se for para ficar só um, é só dizer.

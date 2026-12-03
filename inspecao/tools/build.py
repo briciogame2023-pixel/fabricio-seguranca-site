@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Aplica a camada de design sobre a BASE (versão ao vivo do app) e gera dist/inspecoes-ssma*.html.
 As bases em inspecao/original/ nunca são modificadas: são os pontos de restauração.
-uso: python3 build.py [arquivo-base]   (padrão: original/ao-vivo-2026-11-26.html)"""
+uso: python3 build.py [arquivo-base]   (padrão: original/ao-vivo-2026-12-03-dala.html)"""
 import re, pathlib, json, sys
 R = pathlib.Path(__file__).resolve().parent.parent
-BASE = R/(sys.argv[1] if len(sys.argv) > 1 else 'original/ao-vivo-2026-11-26.html')
+BASE = R/(sys.argv[1] if len(sys.argv) > 1 else 'original/ao-vivo-2026-12-03-dala.html')
 raw = BASE.read_text(encoding='utf8')
 # o artefato vem embrulhado num documento-esqueleto: extrai só a página real
 i = raw.index('<!doctype html>\n<html lang="pt-BR">')

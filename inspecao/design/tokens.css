@@ -36,7 +36,7 @@
   --ok-fill:#8CBF4B; --warn-fill:#E0B24A; --bad-fill:#E5675B; --bar:#2E3530; --bar2:#68736B; --bar3:#BFCBC2;
   --graf:#262B27; --azul:#C2C9C1; --azul-bg:#232724; --na-bg:#232724; --info:#C2C9C1; --info-bg:#232724;
 }}
-:root[data-theme="dark"]{
+:root[data-theme="dark"],:root:has(.dala){
   --bg:#111312; --card:#1A1D1B; --surface-2:#161917; --surface-3:#232724; --panel2:#232724;
   --line:#2B302C; --line-strong:#3E453F; --ink:#ECEFEA; --ink2:#C2C9C1; --mute:#929B93;
   --accent:#8CBF4B; --accent-ink:#A9D46A; --accent-bg:#232E17; --btn:#8CBF4B; --btn-hover:#A0D060;
