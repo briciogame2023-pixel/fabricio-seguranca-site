@@ -47,13 +47,16 @@ function sobe(el,para,fmtfn,atraso,modo){
   anima(modo==="intro"?1500:700,atraso,t=>{el.textContent=fmtfn(de+(para-de)*t)});
 }
 /* escala de cor do mapa de calor: abaixo de 80 coral, 80-90 âmbar, 90 ou mais verde-água */
-const STOPS=[[90,[168,205,110]],[96,[124,176,64]],[100,[79,130,34]]];
-function txtOn(rgb){const c=rgb.match(/\d+/g).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (1.05)/(L+.05)>=(L+.05)/(.0073+.05)?"#fff":"#14210A"}
+/* escala de cor do mapa de calor: lê as variáveis --heat-* do tema (padrão: cores do app) */
+function heatCores(){const cs=getComputedStyle(document.documentElement),g=(n,d)=>{const m=(cs.getPropertyValue(n).trim()||d).replace("#","");return [0,2,4].map(i=>parseInt(m.substr(i,2),16))};
+  return {bad:g("--heat-bad","#C2473A"),mid:g("--heat-mid","#E2AC48"),g:[g("--heat-g0","#A8CD6E"),g("--heat-g1","#7CB040"),g("--heat-g2","#4F8222")]}}
+function txtOn(rgb){const c=rgb.match(/\d+/g).map(x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return (1.05)/(L+.05)>=(L+.05)/(.0073+.05)?"#fff":"#020B16"}
 function corConf(v){
-  if(v<80)return "rgb(194,71,58)";if(v<90)return "rgb(226,172,72)";
-  if(v<=STOPS[0][0])return `rgb(${STOPS[0][1]})`;
-  for(let i=1;i<STOPS.length;i++){if(v<=STOPS[i][0]){const [a,ca]=STOPS[i-1],[b,cb]=STOPS[i],t=(v-a)/(b-a);return `rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*t)).join(",")})`}}
-  return `rgb(${STOPS[STOPS.length-1][1]})`;
+  const H=heatCores();
+  if(v<80)return `rgb(${H.bad})`;if(v<90)return `rgb(${H.mid})`;
+  const ST=[[90,H.g[0]],[96,H.g[1]],[100,H.g[2]]];
+  for(let i=1;i<ST.length;i++){if(v<=ST[i][0]){const [a,ca]=ST[i-1],[b,cb]=ST[i],t=(v-a)/(b-a);return `rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*t)).join(",")})`}}
+  return `rgb(${ST[ST.length-1][1]})`;
 }
 function arco(cx,cy,ro,ri,a0,a1){
   const P=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],g=a1-a0>Math.PI?1:0,[x0,y0]=P(ro,a0),[x1,y1]=P(ro,a1),[x2,y2]=P(ri,a1),[x3,y3]=P(ri,a0);
@@ -182,7 +185,7 @@ function mapaCalor(D){
   let h=`<div class="pxe-heat" id="pxe-heat"><div class="pxe-heat-g" style="grid-template-columns:minmax(78px,auto) repeat(${D.meses.length},minmax(0,1fr))"><span></span>${D.meses.map(m=>`<span class="pxe-hm" data-m="${m}">${MESN[+m.slice(5,7)-1]}</span>`).join("")}`;
   D.areas.forEach((a,ri)=>{h+=`<span class="pxe-hl" data-a="${E(a)}">${E(a)}</span>`;D.meses.forEach((m,ci)=>{const v=D.get(a,m),rot=MESN[+m.slice(5,7)-1]+"/"+m.slice(2,4);
     h+=v?`<div class="pxe-hc" role="button" tabindex="0" data-a="${E(a)}" data-m="${m}" style="--k:${ri+ci};background:${corConf(v.conf)};color:${txtOn(corConf(v.conf))}" aria-label="${E(a)}, ${rot}: ${pct(v.conf)}">${curtoM?Math.round(v.conf):String(v.conf).replace(".",",")}</div>`:`<div class="pxe-hc vz" role="img" data-a="${E(a)}" data-m="${m}" aria-label="${E(a)}, ${rot}: sem inspeções"></div>`;k++})});
-  return h+`</div></div><div class="pxe-scale" aria-hidden="true"><span style="--c:var(--late)">abaixo de 80%</span><span style="--c:#D6A03A">80% a 90%</span><span style="--c:var(--accent)">90% ou mais</span></div>`;
+  return h+`</div></div><div class="pxe-scale" aria-hidden="true"><span style="--c:rgb(${heatCores().bad})">abaixo de 80%</span><span style="--c:rgb(${heatCores().mid})">80% a 90%</span><span style="--c:rgb(${heatCores().g[1]})">90% ou mais</span></div>`;
 }
 function pendencias(m){
   const c={};m.ac.filter(a=>a.status!=="Concluída").forEach(a=>{const k=a.responsavel||"Sem responsável";c[k]=c[k]||{p:0,v:0};vencida(a)?c[k].v++:c[k].p++});
