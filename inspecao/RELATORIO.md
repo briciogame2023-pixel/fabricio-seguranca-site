@@ -92,3 +92,44 @@ Direção: calmo, exato, atento a prazo. Um gráfico principal, o resto em neutr
 - **Espaços:** na grade de 4px nos blocos novos.
 - **Testes:** 41 verificações do dashboard (agora independentes da data), 0 violações de acessibilidade (axe, claro/escuro, desktop/celular), sem rolagem horizontal, mesmas telas renderizando.
 - **Limite:** o teste usa dados sintéticos; o layout com os seus dados reais ainda não foi visto.
+
+
+---
+
+# Revisão completa do app (unslop) — base: versão ao vivo de 26/11
+
+Direção: sóbrio, exato, direto. Neutros grafite (o cinza do logo SIM). O verde-lima do logo SIM é o único acento, raro. Vermelho só para o que venceu (ponto de status, assinatura do produto).
+Decisões do dono: menu sólido no lugar do vidro; publicar sobre o artefato existente.
+
+## Medido nas 45 telas, antes → depois
+| Item | Antes | Depois |
+|---|---|---|
+| Elementos com peso 700/800 | 2.259 | 204 (rótulos dentro de gráficos SVG) |
+| Rótulos em caixa-alta | 124 | 0 |
+| Emoji usados como ícone | 30 | 0 (ícones de linha Lucide) |
+| Elementos em formato de pílula | 903 | 0 |
+| Raios de borda diferentes | 11 | 8 |
+| Sombras | 100 | 1 |
+| Campos sem rótulo acessível | 10 | 0 |
+| Controles abaixo de 40 px no celular | 78 | 5 |
+| Cores de texto diferentes | 14 | 11 |
+| Tamanhos de fonte diferentes | 26 | 17 (os demais são texto de gráficos SVG) |
+
+## O que mudou
+- **Menu:** sólido. Barra lateral fixa no computador (recolhível, com tooltips), barra inferior simples no celular. Logo real da SIM. Busca Ctrl+K e configurações.
+- **Botões:** um primário (verde-lima com texto escuro), um secundário (contorno), um discreto. Só o primeiro botão de um grupo é primário.
+- **Filtros:** um desenho só em todas as telas (seleção retangular, abas sublinhadas rolando na horizontal quando são muitas).
+- **Questionário:** respostas neutras até serem escolhidas; escolhida vira verde ou vermelho discreto, e a pergunta não conforme ganha contorno vermelho.
+- **Indicadores:** cartões de número sem faixa colorida, sem cores decorativas; vermelho só quando significa problema.
+- **Situação de ações:** etiqueta discreta; o ponto vermelho aparece só em ação vencida.
+- **Ergonomia 360°:** corrigido o triângulo preto gigante (ícones sem tamanho) e a aba "undefined AET".
+- **Dashboard:** executivo com um gráfico principal (conformidade por mês), faixa de números e atividade recente; o painel anterior ficou na aba Detalhado.
+- **Tipografia:** uma família (Public Sans), pesos 400, 500 e 600, sem caixa-alta espaçada.
+
+## Testes
+25 de 25 nas interações, 41 de 41 no dashboard, 0 violações de acessibilidade no dashboard, 1 contraste restante nas Etiquetas SIM (cor da etiqueta física, vem do dado), sem rolagem horizontal em 390, 820, 1024 e 1440 px, as mesmas telas renderizando.
+
+## Limites
+- Testado com dados sintéticos e login simulado; fluxos reais com os dados da empresa não foram vistos.
+- Textos dentro de gráficos SVG (feitos pelo JavaScript do app) mantêm os tamanhos originais.
+- A lógica, as permissões, o banco e a ordem das telas não foram alterados.

@@ -4,10 +4,6 @@
    que importa, vermelho só para o que venceu. Pesos 400/500/600, rótulos em
    minúsculas, espaços na grade de 4px.
    ========================================================================== */
-:root{--bar:#D3DAD6;--bar2:#9AA6A0;--bar3:#43544A;--late:#C2473A}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar:#2E3C34;--bar2:#62736A;--bar3:#BDCBC2;--late:#E5675B}}
-:root[data-theme="dark"]{--bar:#2E3C34;--bar2:#62736A;--bar3:#BDCBC2;--late:#E5675B}
-
 /* sinal de status: o ponto aparece só em ação vencida */
 .sdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--late);margin-right:8px;vertical-align:1px;flex:none}
 
@@ -140,23 +136,6 @@ button.ex-rk{cursor:pointer;transition:background var(--t-fast)}button.ex-rk:hov
 .ex-go{color:var(--btn);font-weight:500}
 .ex-stt{display:inline-flex;align-items:center}
 .ex-vz{margin:0;color:var(--mute);font-size:14px;padding:16px;border:1px dashed var(--line-strong);border-radius:8px}
-
-/* ---------- indicadores do app inteiro (cartões de número e de gráfico) ---------- */
-.kpi{box-shadow:none;border-radius:12px;padding:16px 20px;background:var(--card)}
-.kpi::before{content:none}
-.kpi b{font-weight:500;letter-spacing:-.02em;font-size:32px}
-.kpi span,.stcards span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--mute)}
-.kpi b.a,.kpi b.b{color:var(--ink)}
-.stcards b{font-weight:500;letter-spacing:-.02em}
-button.kpi:hover,.stcards button:hover{transform:none;box-shadow:none}
-.stcards button{border-radius:12px;box-shadow:none}
-.gcard,.fbox,.card{box-shadow:none}
-.gcard{border-radius:12px;padding:20px}
-.gcard:hover{box-shadow:none}
-.gcard h4{font-weight:600;font-size:16px}
-.gcard header span{font-size:13px;color:var(--mute)}
-.acid{background:#131A16;border-radius:12px;box-shadow:none}
-.acid .an b{color:#EEF4F0;font-weight:500}
 
 /* posições do ranking com contraste suficiente */
 .pos.p1{color:#7A5C00}.pos.p2{color:#566069}.pos.p3{color:#8A4F1A}

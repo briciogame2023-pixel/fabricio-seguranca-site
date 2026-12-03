@@ -6,7 +6,7 @@
 (()=>{
 "use strict";
 const LUC=window.__LUC||{};
-const L=(n,cls)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${cls?` class="${cls}"`:""}>${LUC[n]||""}</svg>`;
+const L=(n,cls)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"${cls?` class="${cls}"`:""}>${LUC[n]||""}</svg>`;
 /* paleta dos gráficos alinhada ao Design System (as cores vêm do JS original) */
 if(typeof COR!=="undefined")Object.assign(COR,{verde:"#23895A",verdeE:"#164529",graf:"#34453B",verm:"#D9483B",ambar:"#E3A21A",azul:"#3B6FE0",cinza:"#9AA6A0",roxo:"#7C5CE0",agua:"#1FA6A0",rosa:"#D9468B",marrom:"#A16207"});
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -15,7 +15,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const desk=()=>window.innerWidth>=1000;
 
 /* ---------- 1. Ícones: emoji -> Lucide (mesma família, traço único) ---------- */
-const EMO={"🔒":"lock","✔":"check","✅":"circle-check","✓":"check","✕":"x","✖":"x","⚠":"triangle-alert","⚠️":"triangle-alert","📄":"file-text","📎":"paperclip","🎓":"graduation-cap","📅":"calendar","📣":"megaphone","⏰":"alarm-clock","👤":"user","⛔":"ban","📝":"file-pen","⏳":"hourglass","🦺":"hard-hat","📌":"pin","📊":"chart-column","💬":"message-square","📷":"camera","✎":"pencil","✏️":"pencil","🗑":"trash-2","⚙":"settings","💾":"save","🔗":"link","📍":"map-pin","⏱":"timer","🪪":"id-card","📖":"book-open","🧮":"calculator","📐":"ruler","🗣":"message-circle","🏷️":"tag","↩":"undo-2","↩️":"undo-2","📉":"trending-down","🖼":"image","🗂️":"folder","★":"star","⚡":"zap","☑️":"square-check","🟢":"@ok","🔴":"@danger","🟡":"@warn"};
+const EMO={"🔒":"lock","✔":"check","✅":"circle-check","✓":"check","✕":"x","✖":"x","⚠":"triangle-alert","⚠️":"triangle-alert","📄":"file-text","📎":"paperclip","🎓":"graduation-cap","📅":"calendar","📣":"megaphone","⏰":"alarm-clock","👤":"user","⛔":"ban","📝":"file-pen","⏳":"hourglass","🦺":"hard-hat","📌":"pin","📊":"chart-column","💬":"message-square","📷":"camera","✎":"pencil","✏️":"pencil","🗑":"trash-2","⚙":"settings","💾":"save","🔗":"link","📍":"map-pin","⏱":"timer","🪪":"id-card","📖":"book-open","🧮":"calculator","📐":"ruler","🗣":"message-circle","🏷️":"tag","↩":"undo-2","↩️":"undo-2","📉":"trending-down","🖼":"image","🗂️":"folder","★":"star","⚡":"zap","☑️":"square-check","🟢":"@ok","🔴":"@danger","🟡":"@warn","▼":"chevron-down","▤":"file-text","◎":"target","▥":"table","☰":"list","🔎":"search","💰":"banknote","⬇":"download","🏆":"trophy","📈":"trending-up","📤":"download"};
 const EMORE=new RegExp(Object.keys(EMO).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
 function trocaEmoji(raiz){
   const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.tagName)||p.closest(".ico,[contenteditable]"))return NodeFilter.FILTER_REJECT;EMORE.lastIndex=0;return EMORE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
@@ -25,7 +25,7 @@ function trocaEmoji(raiz){
     while((m=EMORE.exec(t))){
       if(m.index>i)f.append(t.slice(i,m.index));
       const nm=EMO[m[0]],s=document.createElement("span");s.className="ico";s.setAttribute("aria-hidden","true");
-      if(nm[0]==="@"){s.classList.add("dot");s.style.color=`var(--${nm.slice(1)})`;s.innerHTML=L("circle")}else s.innerHTML=L(nm);
+      if(nm[0]==="@"){s.classList.add("dot");s.style.color=nm==="@danger"?"var(--late)":"var(--mute)";s.innerHTML=L("circle")}else s.innerHTML=L(nm);
       f.append(s);i=m.index+m[0].length}
     if(i<t.length)f.append(t.slice(i));n.replaceWith(f)});
 }
@@ -66,7 +66,7 @@ function decoraSidebar(){
   const scroll=document.createElement("div");scroll.className="sb-scroll";
   const foot=document.createElement("div");foot.className="sb-foot";
   const brand=document.createElement("div");brand.className="sb-brand";
-  brand.innerHTML=`<span class="sb-logo">${L("shield-check")}</span><span class="sb-name"><b>Inspeções SSMA</b><small>Gestão de segurança</small></span><button class="sb-col" type="button" aria-label="${MINI()?"Expandir":"Recolher"} menu lateral" aria-expanded="${!MINI()}">${L("panel-left-close")}</button>`;
+  brand.innerHTML=`${typeof LOGO_SIM!=="undefined"?`<img src="${LOGO_SIM}" alt="SIM Saúde e Segurança">`:""}<span class="sb-name"><b>Inspeções SSMA</b></span><button class="sb-col" type="button" aria-label="${MINI()?"Expandir":"Recolher"} menu lateral" aria-expanded="${!MINI()}">${L("panel-left-close")}</button>`;
   /* agrupa por seção (.ds = título do grupo) */
   const grp=gAbertos();let cur=null,g=null;
   kids.forEach(k=>{

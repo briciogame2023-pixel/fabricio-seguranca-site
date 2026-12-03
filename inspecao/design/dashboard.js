@@ -24,8 +24,8 @@ const fmt=n=>Number(n).toLocaleString("pt-BR");
 const ST_ROT={"Concluídas":"Concluída","Em andamento":"Em andamento","Atrasadas":"Vencida"};
 
 /* paleta dos gráficos do app (Detalhado e demais indicadores): acento primeiro, o resto em tons contidos */
-if(typeof PALETA!=="undefined")PALETA.splice(0,PALETA.length,"#1B6B43","#4A6572","#B08A3E","#A4574A","#74689A","#5A8A87","#5E6A64","#9C7A66","#7A8C5A","#98A19C");
-if(typeof COR_ST!=="undefined")Object.assign(COR_ST,{"Concluídas":"#2F6F4E","Em andamento":"#5C7A8A","Atrasadas":"#C2473A"});
+if(typeof PALETA!=="undefined")PALETA.splice(0,PALETA.length,"#4F8222","#59635C","#8A958E","#B3BBB5","#7B8F6B","#A58A4B","#B0584B","#6E7F8F","#9AA39D","#C9CFC9");
+if(typeof COR_ST!=="undefined")Object.assign(COR_ST,{"Concluídas":"#4F8222","Em andamento":"#8A958E","Atrasadas":"#C2473A"});
 
 /* ---------- dados filtrados (mesmos filtros do app + Categoria, Responsável e Status) ---------- */
 function base(F,semPer){
@@ -241,7 +241,7 @@ function ultimoRegistro(){
 window.vInicio=function(){
   if(!filtroD)filtroD=F0("ano");const F=filtroD;
   if(F.tipo===undefined){F.tipo="";F.resp="";F.status=""}
-  let h=`<div class="dhead"><div><span class="m">Olá${ME.name?", "+E(ME.name.split(" ")[0]):""} · ${new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"})}</span><h2>Painel de Segurança</h2>${aba==="exec"?`<span class="m">${ultimoRegistro()}</span>`:""}</div>
+  let h=`<div class="dhead"><div><span class="m">${new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"})}</span><h2>Painel de Segurança</h2>${aba==="exec"?`<span class="m">${ultimoRegistro()}</span>`:""}</div>
    <div class="dbtns">${ORDEM.some(podeTipo)?`<button class="btn ok sm" data-go="nova">+ Inspeção</button>`:""}<button class="btn ok sm" data-go="ocs">+ OCS</button>${pode("radar")?`<button class="btn sm" data-go="relatorio">📄 Emitir relatório</button>`:""}</div></div>
    <div class="ex-tabs" role="group" aria-label="Tipo de painel"><button type="button" data-xaba="exec" aria-pressed="${aba==="exec"}">Executivo</button><button type="button" data-xaba="det" aria-pressed="${aba==="det"}">Detalhado <small>acidentes · OCS · DDS</small></button></div>`;
   if(aba==="exec")return h+filtros(F)+avisoFiltro(F)+corpoExec(F);
