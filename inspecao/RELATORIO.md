@@ -149,3 +149,12 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - **Contraste:** o botão primário é 94% opaco (a 74% falhava o mínimo de 4,5:1 sobre fundo preto).
 - **Testes:** 25 de 25 nas interações, 41 de 41 no dashboard, sem violações de acessibilidade além da etiqueta de cor das Etiquetas SIM, sem estouro de tela.
 - **Decisão pendente:** o Painel geral em estilo Dala (fundo preto, botão roxo) convive com o Executivo; se for para ficar só um, é só dizer.
+
+## Painel executivo animado no Executivo (dez/2026)
+- A aba **Executivo** do Painel geral ganhou o palco escuro em vidro (`.pxe`) do painel de demonstração, alimentado só pelos dados reais (INSP/ACOES) e respeitando todos os filtros.
+- Entrada: tela de carregamento (~1 s), anel de conformidade com marca da meta de 90 %, linha mensal que se desenha, números que sobem, minigráficos, rosca de ações, barras e mapa de calor que aparecem em cascata.
+- Interação: passar o mouse no mapa de calor, no ranking de áreas ou na linha liga os gráficos (guia do mês, linha tracejada da área). Clique no mapa filtra a área.
+- Só anima na primeira abertura e quando os dados mudam; ao redimensionar fica estático. `prefers-reduced-motion` e `prefers-reduced-transparency` desligam animação e vidro.
+- Sem dados inventados: variação vs mês anterior só aparece com dois meses avaliados; sem inspeções, mostra "—".
+- Testes: dashboard 42/42, interações 25/25; axe do painel sem violações novas (restam 4 de contraste na navegação inferior móvel, preexistentes).
+- Fonte de números: Sora (Google Fonts) além da Public Sans.

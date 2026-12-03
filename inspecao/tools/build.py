@@ -70,7 +70,7 @@ css = css.replace('"Barlow Condensed"', '"Public Sans"').replace('"Barlow"', '"P
 orig = orig[:a] + css + orig[b:]
 out = orig
 # 2) fontes: uma família só (Public Sans)
-out = out.replace('family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700', 'family=Public+Sans:wght@400;500;600')
+out = out.replace('family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700', 'family=Public+Sans:wght@400;500;600&family=Sora:wght@500;600')
 head, body = out.split('<body>', 1)
 # 3) camada de design depois do CSS original
 css_new = (D/'tokens.css').read_text(encoding='utf8') + '\n' + (D/'componentes.css').read_text(encoding='utf8') + '\n' + (D/'dashboard.css').read_text(encoding='utf8')
