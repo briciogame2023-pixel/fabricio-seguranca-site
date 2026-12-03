@@ -725,35 +725,6 @@ svg[data-ro] .ergreg{cursor:default}
 .lg-pess{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:2px;font-size:14px}.lg-pess span{color:var(--mute);font-size:13px}.lg-pess.nao{color:var(--ambar);background:var(--ambar-bg);border:0}
 .lg-dica{margin-top:-2px;font-size:13px}.lg-err{color:var(--verm);font-size:14px;margin:6px 0 0;min-height:1em;font-weight:500}.lg-okmsg{background:#E6F4EA;color:#1E6B34;border-radius:8px;padding:8px 10px;font-size:14px}.lg-tit{font-size:16px}
 .entsub{font-weight:600;font-size:13px;color:var(--ink2);margin:10px 8px 4px}.entq{margin:0 8px}</style>
-<style id="dala-painel">
-/* Estilo Dala adaptado: vale somente para o Painel geral (.dala) */
-body:has(.dala){background:#000}
-body:has(.dala) :is(main,.top,.trilha,.nav){--bg:#000;--card:#000;--ink:#fff;--ink2:#bdbdbd;--mute:#9a9a9a;--line:#2b2b2b;--graf:#161616;--na-bg:#1c1c1c;
-  --verde:#8CC95A;--verde-ink:#9ED66E;--verde-bg:#1E3016;--verm:#EF6B6B;--verm-bg:#3A1D1C;--ambar:#F0AD3E;--ambar-bg:#362B14;--azul:#78A6F5;--azul-bg:#18243A;
-  color:var(--ink);color-scheme:dark;font-family:Inter,"Barlow",system-ui,sans-serif}
-body:has(.dala) .top{background:#000;border-bottom:1px solid #2b2b2b;box-shadow:none}
-body:has(.dala) .trilha{background:#000}
-body:has(.dala) .nav{background:none;border:0}
-body:has(.dala) .nav-in{background:rgba(12,12,12,.94);border-color:#2b2b2b;box-shadow:none}
-.dala :is(h2,h3,h4,b,.kpi b,.tlc,.acid .an b){font-family:Inter,"Barlow",system-ui,sans-serif}
-.dala .dhead h2{font-size:30px;font-weight:400;letter-spacing:-.04em}
-.dala .dhead .m{color:#ffb829}
-.dala :is(.gcard,.kpi,.acid,.card,.row){background:#000;border:1px solid #2b2b2b;border-radius:24px;box-shadow:none}
-.dala .gcard{padding:18px 14px 12px}
-.dala .gcard h4{font-weight:400;font-size:18px;letter-spacing:-.02em}
-.dala .kpi b{font-weight:400;font-size:30px;letter-spacing:-.04em}
-.dala .kpi span{font-weight:600;letter-spacing:.025em}
-.dala .acid{border-bottom:3px solid #8CC95A}
-.dala .acid .an b{font-weight:400;letter-spacing:-.04em}
-.dala .btn.sm{background:transparent;color:#fff;border:1px solid #2b2b2b;border-radius:24px;font-weight:600}
-.dala .dbtns .btn.sm:first-child{background:#8052ff;border-color:#8052ff;color:#fff}
-.dala :is(.lnk2,.ajc){color:#ffb829}
-.dala :focus-visible{outline-color:#8052ff}
-/* grafite não aparece no fundo preto: vira cinza claro */
-.dala [fill="#3B3D40"]{fill:#bdbdbd}
-.dala [stroke="#3B3D40"]{stroke:#bdbdbd}
-.dala .gleg-l i[style*="#3B3D40"]{background:#bdbdbd!important}
-</style>
 <style id="camada-design">
 /* ==========================================================================
    INSPEÇÕES SSMA — tokens de design
@@ -793,7 +764,7 @@ body:has(.dala) .nav-in{background:rgba(12,12,12,.94);border-color:#2b2b2b;box-s
   --ok-fill:#8CBF4B; --warn-fill:#E0B24A; --bad-fill:#E5675B; --bar:#2E3530; --bar2:#68736B; --bar3:#BFCBC2;
   --graf:#262B27; --azul:#C2C9C1; --azul-bg:#232724; --na-bg:#232724; --info:#C2C9C1; --info-bg:#232724;
 }}
-:root[data-theme="dark"],:root:has(.dala){
+:root[data-theme="dark"]{
   --bg:#111312; --card:#1A1D1B; --surface-2:#161917; --surface-3:#232724; --panel2:#232724;
   --line:#2B302C; --line-strong:#3E453F; --ink:#ECEFEA; --ink2:#C2C9C1; --mute:#929B93;
   --accent:#8CBF4B; --accent-ink:#A9D46A; --accent-bg:#232E17; --btn:#8CBF4B; --btn-hover:#A0D060;
@@ -1140,7 +1111,7 @@ table th{background:var(--surface-3)!important;color:var(--ink)!important}
   --sb-w:276px;--sb-w-min:84px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--glass:color-mix(in srgb,var(--card) 58%,transparent);--glass-strong:color-mix(in srgb,var(--card) 74%,transparent);--glass-hi:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.2);--glass-sh:0 12px 32px -10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.5)}}
-:root[data-theme="dark"],:root:has(.dala){--glass:color-mix(in srgb,var(--card) 58%,transparent);--glass-strong:color-mix(in srgb,var(--card) 74%,transparent);--glass-hi:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.2);--glass-sh:0 12px 32px -10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.5)}
+:root[data-theme="dark"]{--glass:color-mix(in srgb,var(--card) 58%,transparent);--glass-strong:color-mix(in srgb,var(--card) 74%,transparent);--glass-hi:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.2);--glass-sh:0 12px 32px -10px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.4);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.5)}
 /* um fundo discreto para o vidro ter o que desfocar */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 520px at 6% -6%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),radial-gradient(820px 500px at 100% 0,color-mix(in srgb,var(--ink) 8%,transparent),transparent 70%)}
 

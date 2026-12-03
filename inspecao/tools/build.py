@@ -46,6 +46,10 @@ for old, new, why in PATCHES:
 g = re.search(r'/\* ===== Redesign dos menus · Liquid Glass.*?(?=</style>)', orig, re.S)
 if g: orig = orig.replace(g.group(0), '')
 
+# o bloco "Dala" (Painel geral preto) sai: o painel segue o mesmo padrão claro do resto do app (decisão do dono)
+d = re.search(r'<style id="dala-painel">.*?</style>\n?', orig, re.S)
+assert d, 'bloco dala-painel não encontrado'
+orig = orig.replace(d.group(0), '')
 # 1) normaliza o CSS da base: poucos tamanhos, pesos 400/500/600, sem caixa-alta espaçada, raios e sombras contidos
 a = orig.index('<style>') + 7; b = orig.index('</style>')
 css = orig[a:b]

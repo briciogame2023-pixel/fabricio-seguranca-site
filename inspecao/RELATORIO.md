@@ -158,4 +158,5 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - Sem dados inventados: variação vs mês anterior só aparece com dois meses avaliados; sem inspeções, mostra "—".
 - Testes: dashboard 42/42, interações 25/25; axe do painel sem violações novas (restam 4 de contraste na navegação inferior móvel, preexistentes).
 - Cores: o painel usa só os tokens do app (grafite, verde-SIM, vermelho apenas para vencido); sem paleta própria. Mapa de calor: vermelho <80 %, âmbar 80–90 %, verdes ≥90 %, com texto escolhido por contraste.
+- Painel geral "Detalhado" (antigo Dala preto): bloco de estilo escuro removido; segue o mesmo padrão claro do app.
 - Fonte de números: Sora (Google Fonts) além da Public Sans.
