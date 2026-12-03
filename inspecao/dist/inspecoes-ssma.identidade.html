@@ -1404,7 +1404,7 @@ button.ex-rk{cursor:pointer;transition:background var(--t-fast)}button.ex-rk:hov
    (menu, topo, tema escuro), ~20% branco/cinza, ~10% verde.
    ========================================================================== */
 :root{
-  --brand-primary:#071B33; --brand-secondary:#0B2948; --brand-deep:#12395C;
+  --brand-primary:#0F6CBD; --brand-secondary:#115EA3; --brand-deep:#0C4A7E;
   --brand-green:#39B900; --brand-green-light:#75D627; --brand-green-soft:#A3E635;
   --brand-white:#FFFFFF; --brand-bg-light:#F1F5F9; --brand-gray:#94A3B8;
   --sem-success:#39B900; --sem-warning:#FFC928; --sem-danger:#E5484D; --sem-info:#2583D8; --sem-neutral:#94A3B8;
@@ -1413,47 +1413,53 @@ button.ex-rk{cursor:pointer;transition:background var(--t-fast)}button.ex-rk:hov
 :root{
   --bg:#F1F5F9; --card:#FFFFFF; --surface-2:#F8FAFC; --surface-3:#E7EDF4; --panel2:#E7EDF4;
   --line:#DCE4EE; --line-strong:#B4C2D3;
-  --ink:#071B33; --ink2:#2E4562; --mute:#546985;
-  --accent:#39B900; --accent-hover:#2FA000; --accent-on:#071B33;
+  --ink:#0B2540; --ink2:#2E4562; --mute:#4F6683;
+  --accent:#39B900; --accent-hover:#2FA000; --accent-on:#0B2540;
   --accent-ink:#1E7A00; --accent-bg:#E4F5D8; --btn:#2E9A00; --btn-hover:#278500;
   --ok:#1E7A00; --ok-bg:#E4F5D8; --warn:#7A5500; --warn-bg:#FFF3CC; --danger:#C2292F; --danger-bg:#FCE4E5; --late:#E5484D;
   --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D;
-  --bar:#CBD5E1; --bar2:#94A3B8; --bar3:#12395C;
-  --graf:#0B2948; --azul:#1D6FBF; --azul-bg:#E1EEFB; --na-bg:#E7EDF4; --info:#1D6FBF; --info-bg:#E1EEFB;
+  --bar:#CBD5E1; --bar2:#94A3B8; --bar3:#0C4A7E;
+  --graf:#115EA3;
+  --sel:#2A8200; --sel-hover:#237000; --sel-on:#FFFFFF; --azul:#1D6FBF; --azul-bg:#E1EEFB; --na-bg:#E7EDF4; --info:#1D6FBF; --info-bg:#E1EEFB;
   --heat-bad:#E5484D; --heat-mid:#FFC928; --heat-g0:#A3E635; --heat-g1:#75D627; --heat-g2:#39B900;
   --glass-sh:0 12px 32px -12px rgba(7,27,51,.28),0 1px 2px rgba(7,27,51,.08);
   --glass-sh-s:0 4px 12px -4px rgba(7,27,51,.2);
 }
 /* ---------- tema escuro (e menu/topo, que são sempre marinho) ---------- */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#071B33; --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --panel2:#12395C;
-  --line:#1C4468; --line-strong:#2E5C86; --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0;
-  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#071B33; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627; --btn-hover:#8BE23F;
-  --ok:#75D627; --ok-bg:#0F3B27; --warn:#FFC928; --warn-bg:#3A3210; --danger:#FF8085; --danger-bg:#3F1D2A; --late:#E5484D;
-  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#12395C; --bar2:#5D7A9C; --bar3:#A3E635;
-  --graf:#12395C; --azul:#6FB4F5; --azul-bg:#12395C; --na-bg:#12395C; --info:#6FB4F5; --info-bg:#12395C;
-  --glass-sh:0 12px 32px -10px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.3);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+  --bg:#16283D; --card:#1F3652; --surface-2:#1A2F47; --surface-3:#2A4668; --panel2:#2A4668;
+  --line:#33506F; --line-strong:#4A6A8C; --ink:#F1F5F9; --ink2:#CBD7E6; --mute:#A3B4C8;
+  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#0B2540; --accent-ink:#75D627; --accent-bg:#1E4A2E; --btn:#75D627; --btn-hover:#8BE23F;
+  --ok:#75D627; --ok-bg:#1E4A2E; --warn:#FFC928; --warn-bg:#4A3F14; --danger:#FF8F93; --danger-bg:#4A2431; --late:#E5484D;
+  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#2A4668; --bar2:#7392B5; --bar3:#A3E635;
+  --graf:#2A4668; --azul:#7FBCF5; --azul-bg:#2A4668; --na-bg:#2A4668; --info:#7FBCF5; --info-bg:#2A4668;
+  --sel:#2A8200; --sel-hover:#237000; --sel-on:#FFFFFF;
+  --glass-sh:0 12px 32px -10px rgba(5,15,30,.4),0 1px 2px rgba(5,15,30,.25);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
 }}
 :root[data-theme="dark"]{
-  --bg:#071B33; --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --panel2:#12395C;
-  --line:#1C4468; --line-strong:#2E5C86; --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0;
-  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#071B33; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627; --btn-hover:#8BE23F;
-  --ok:#75D627; --ok-bg:#0F3B27; --warn:#FFC928; --warn-bg:#3A3210; --danger:#FF8085; --danger-bg:#3F1D2A; --late:#E5484D;
-  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#12395C; --bar2:#5D7A9C; --bar3:#A3E635;
-  --graf:#12395C; --azul:#6FB4F5; --azul-bg:#12395C; --na-bg:#12395C; --info:#6FB4F5; --info-bg:#12395C;
-  --glass-sh:0 12px 32px -10px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.3);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+  --bg:#16283D; --card:#1F3652; --surface-2:#1A2F47; --surface-3:#2A4668; --panel2:#2A4668;
+  --line:#33506F; --line-strong:#4A6A8C; --ink:#F1F5F9; --ink2:#CBD7E6; --mute:#A3B4C8;
+  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#0B2540; --accent-ink:#75D627; --accent-bg:#1E4A2E; --btn:#75D627; --btn-hover:#8BE23F;
+  --ok:#75D627; --ok-bg:#1E4A2E; --warn:#FFC928; --warn-bg:#4A3F14; --danger:#FF8F93; --danger-bg:#4A2431; --late:#E5484D;
+  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#2A4668; --bar2:#7392B5; --bar3:#A3E635;
+  --graf:#2A4668; --azul:#7FBCF5; --azul-bg:#2A4668; --na-bg:#2A4668; --info:#7FBCF5; --info-bg:#2A4668;
+  --sel:#2A8200; --sel-hover:#237000; --sel-on:#FFFFFF;
+  --glass-sh:0 12px 32px -10px rgba(5,15,30,.4),0 1px 2px rgba(5,15,30,.25);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
 }
-/* menu lateral, topo, trilha e barra inferior: sempre azul-marinho */
+/* menu lateral, topo, trilha e barra inferior: azul de marca (tom Windows/Outlook), mais claro que o marinho */
 #drawer,.top,.trilha,.nav{
-  --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --line:#1C4468; --line-strong:#2E5C86;
-  --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627;
-  --glass:color-mix(in srgb,#12395C 55%,transparent); --glass-strong:color-mix(in srgb,#071B33 90%,transparent); --glass-line:rgba(255,255,255,.16);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.12); --glass-sh-s:none; --glass-sh:0 12px 32px -10px rgba(0,0,0,.45);
+  --shell:#0F5FA8;
+  --card:#115EA3; --surface-2:#1A6AB3; --surface-3:#2B7BC2; --line:rgba(255,255,255,.22); --line-strong:rgba(255,255,255,.34);
+  --ink:#FFFFFF; --ink2:#F0F6FC; --mute:#DCE9F6; --accent-ink:#B8F06A; --accent-bg:#2A8200; --btn:#B8F06A;
+  --glass:color-mix(in srgb,#2B7BC2 45%,transparent); --glass-strong:color-mix(in srgb,var(--shell) 98%,transparent); --glass-line:rgba(255,255,255,.22);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.18); --glass-sh-s:none; --glass-sh:0 12px 32px -12px rgba(8,40,80,.5);
   color:var(--ink);
 }
-.top,.trilha{background:color-mix(in srgb,#071B33 88%,transparent)}
-#drawer{background:color-mix(in srgb,#071B33 92%,transparent)}
-.nav-in{background:color-mix(in srgb,#071B33 90%,transparent)}
+:root[data-theme="dark"] :is(#drawer,.top,.trilha,.nav){--shell:#0E4A7E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#drawer,.top,.trilha,.nav){--shell:#0E4A7E}}
+.top,.trilha{background:color-mix(in srgb,var(--shell) 98%,transparent)}
+#drawer{background:color-mix(in srgb,var(--shell) 98%,transparent)}
+.nav-in{background:color-mix(in srgb,var(--shell) 98%,transparent)}
 /* logo SIM sobre fundo claro dentro do menu marinho */
 .sb-brand img{background:#fff;border-radius:8px;padding:2px 4px}
 /* fundo da área central: azul-marinho muito suave por trás dos cards translúcidos */
@@ -1489,6 +1495,19 @@ main .ex-strip .exk{background:color-mix(in srgb,var(--card) 70%,transparent)}
 .pal-sw div{display:grid;gap:4px;font-size:11px;line-height:1.3;color:var(--ink2)}
 .pal-sw i{display:block;height:28px;border-radius:6px;border:1px solid var(--line-strong);background:var(--c)}
 .pal-sw b{font-weight:600;color:var(--ink);font-size:11px}
+
+/* botões selecionáveis: verde mais escuro (--sel), texto branco */
+body .seg button[aria-pressed="true"],body .seg button.on,body .stbtns button[aria-pressed="true"],body .stcards button[aria-pressed="true"],
+body .ex-tabs button[aria-pressed="true"],body .ftog[aria-expanded="true"],body .occarg .tipo[aria-pressed="true"],body .fchip{
+  background:var(--sel);color:var(--sel-on);border-color:var(--sel);box-shadow:none}
+body .stcards button[aria-pressed="true"] span,body .stcards button[aria-pressed="true"] b{color:var(--sel-on)}
+body .seg button[aria-pressed="true"]:hover,body .ex-tabs button[aria-pressed="true"]:hover{background:var(--sel-hover)}
+body .ex-tabs button[aria-pressed="true"] small{color:#fff}
+body .occarg .tipo[aria-pressed="true"] b,body .occarg .tipo[aria-pressed="true"] span{color:var(--sel-on)}
+body .occarg .tipo[aria-pressed="true"] .n{background:#fff;color:var(--sel)}
+#drawer .di.on,.nav button[aria-current="page"]{background:var(--sel);color:#fff;border-color:rgba(255,255,255,.28)}
+#drawer .di.on .dic{background:rgba(255,255,255,.2);color:#fff}
+.nav button[aria-current="page"]{border-radius:12px}.nav button[aria-current="page"]::before{display:none}
 
 </style>
 </head>
