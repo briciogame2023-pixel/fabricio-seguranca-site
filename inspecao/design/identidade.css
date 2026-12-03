@@ -1,0 +1,93 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL OFICIAL — Azul-marinho + Verde tecnológico
+   Camada final: só redefine variáveis de tema. Os nomes --brand-* são a fonte
+   única das cores institucionais (disponíveis para módulos, dashboards, cards,
+   gráficos, menus, formulários e relatórios). Distribuição: ~70% azul-marinho
+   (menu, topo, tema escuro), ~20% branco/cinza, ~10% verde.
+   ========================================================================== */
+:root{
+  --brand-primary:#071B33; --brand-secondary:#0B2948; --brand-deep:#12395C;
+  --brand-green:#39B900; --brand-green-light:#75D627; --brand-green-soft:#A3E635;
+  --brand-white:#FFFFFF; --brand-bg-light:#F1F5F9; --brand-gray:#94A3B8;
+  --sem-success:#39B900; --sem-warning:#FFC928; --sem-danger:#E5484D; --sem-info:#2583D8; --sem-neutral:#94A3B8;
+}
+/* ---------- tema claro ---------- */
+:root{
+  --bg:#F1F5F9; --card:#FFFFFF; --surface-2:#F8FAFC; --surface-3:#E7EDF4; --panel2:#E7EDF4;
+  --line:#DCE4EE; --line-strong:#B4C2D3;
+  --ink:#071B33; --ink2:#2E4562; --mute:#546985;
+  --accent:#39B900; --accent-hover:#2FA000; --accent-on:#071B33;
+  --accent-ink:#1E7A00; --accent-bg:#E4F5D8; --btn:#2E9A00; --btn-hover:#278500;
+  --ok:#1E7A00; --ok-bg:#E4F5D8; --warn:#7A5500; --warn-bg:#FFF3CC; --danger:#C2292F; --danger-bg:#FCE4E5; --late:#E5484D;
+  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D;
+  --bar:#CBD5E1; --bar2:#94A3B8; --bar3:#12395C;
+  --graf:#0B2948; --azul:#1D6FBF; --azul-bg:#E1EEFB; --na-bg:#E7EDF4; --info:#1D6FBF; --info-bg:#E1EEFB;
+  --heat-bad:#E5484D; --heat-mid:#FFC928; --heat-g0:#A3E635; --heat-g1:#75D627; --heat-g2:#39B900;
+  --glass-sh:0 12px 32px -12px rgba(7,27,51,.28),0 1px 2px rgba(7,27,51,.08);
+  --glass-sh-s:0 4px 12px -4px rgba(7,27,51,.2);
+}
+/* ---------- tema escuro (e menu/topo, que são sempre marinho) ---------- */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#071B33; --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --panel2:#12395C;
+  --line:#1C4468; --line-strong:#2E5C86; --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0;
+  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#071B33; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627; --btn-hover:#8BE23F;
+  --ok:#75D627; --ok-bg:#0F3B27; --warn:#FFC928; --warn-bg:#3A3210; --danger:#FF8085; --danger-bg:#3F1D2A; --late:#E5484D;
+  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#12395C; --bar2:#5D7A9C; --bar3:#A3E635;
+  --graf:#12395C; --azul:#6FB4F5; --azul-bg:#12395C; --na-bg:#12395C; --info:#6FB4F5; --info-bg:#12395C;
+  --glass-sh:0 12px 32px -10px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.3);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --bg:#071B33; --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --panel2:#12395C;
+  --line:#1C4468; --line-strong:#2E5C86; --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0;
+  --accent:#39B900; --accent-hover:#4BCB0E; --accent-on:#071B33; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627; --btn-hover:#8BE23F;
+  --ok:#75D627; --ok-bg:#0F3B27; --warn:#FFC928; --warn-bg:#3A3210; --danger:#FF8085; --danger-bg:#3F1D2A; --late:#E5484D;
+  --ok-fill:#39B900; --warn-fill:#FFC928; --bad-fill:#E5484D; --bar:#12395C; --bar2:#5D7A9C; --bar3:#A3E635;
+  --graf:#12395C; --azul:#6FB4F5; --azul-bg:#12395C; --na-bg:#12395C; --info:#6FB4F5; --info-bg:#12395C;
+  --glass-sh:0 12px 32px -10px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.3);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+}
+/* menu lateral, topo, trilha e barra inferior: sempre azul-marinho */
+#drawer,.top,.trilha,.nav{
+  --card:#0B2948; --surface-2:#0A2340; --surface-3:#12395C; --line:#1C4468; --line-strong:#2E5C86;
+  --ink:#F1F5F9; --ink2:#C6D3E3; --mute:#9AAAC0; --accent-ink:#75D627; --accent-bg:#0F3B27; --btn:#75D627;
+  --glass:color-mix(in srgb,#12395C 55%,transparent); --glass-strong:color-mix(in srgb,#071B33 90%,transparent); --glass-line:rgba(255,255,255,.16);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.12); --glass-sh-s:none; --glass-sh:0 12px 32px -10px rgba(0,0,0,.45);
+  color:var(--ink);
+}
+.top,.trilha{background:color-mix(in srgb,#071B33 88%,transparent)}
+#drawer{background:color-mix(in srgb,#071B33 92%,transparent)}
+.nav-in{background:color-mix(in srgb,#071B33 90%,transparent)}
+/* logo SIM sobre fundo claro dentro do menu marinho */
+.sb-brand img{background:#fff;border-radius:8px;padding:2px 4px}
+/* fundo da área central: azul-marinho muito suave por trás dos cards translúcidos */
+body::before{background:
+  radial-gradient(900px 520px at 8% -8%,color-mix(in srgb,var(--brand-green) 14%,transparent),transparent 70%),
+  radial-gradient(900px 560px at 100% 4%,color-mix(in srgb,var(--brand-deep) 22%,transparent),transparent 70%),
+  radial-gradient(800px 500px at 50% 110%,color-mix(in srgb,var(--brand-secondary) 16%,transparent),transparent 70%)}
+/* cards e gráficos com leve transparência (área central) */
+main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .ex-strip,main .acid{
+  background:color-mix(in srgb,var(--card) 74%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  border:1px solid color-mix(in srgb,var(--line-strong) 55%,transparent)}
+main .ex-strip{background:color-mix(in srgb,var(--line-strong) 45%,transparent)}
+main .ex-strip .exk{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.pxe .gcard,.pxe .ex-sit,.pxe .ex-f{background:color-mix(in srgb,var(--card) 70%,transparent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .acid{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .ex-strip,main .acid{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* aurora do painel executivo: verde e azul da marca */
+.pxe-aurora i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--brand-green) 34%,transparent),transparent 65%)}
+.pxe-aurora i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--sem-info) 26%,transparent),transparent 65%)}
+.pxe-aurora i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,var(--brand-deep) 40%,transparent),transparent 65%)}
+.pxe .ex-line .ln{stroke:var(--brand-green)}
+.pxe .ex-line .pt{stroke:var(--brand-green)}.pxe .ex-line .pt.now{fill:var(--brand-green)}
+.pxe .ex-line .pulse{stroke:var(--brand-green)}
+.pxe .ex-rk.lead .t i{background:var(--brand-green)}
+.pxe .ex-sl .sw.a,.pxe .ex-col .stk i.b2{background:var(--sem-info)}
+.pxe .ex-sl .sw.c,.pxe .ex-col .stk i.b3{background:var(--brand-green)}
+.pxe .ex-col .stk i.b1{background:var(--brand-deep)}.pxe .ex-col.now .stk i.b1{background:var(--brand-green)}
+.pxe .ex-leg i.b2{background:var(--sem-info)}.pxe .ex-leg i.b3{background:var(--brand-green)}
+.pxe-boot-in svg{color:var(--brand-green)}.pxe-boot-bar i{background:var(--brand-green)}
+/* paleta nas configurações */
+.pal-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 12px 12px}
+.pal-sw div{display:grid;gap:4px;font-size:11px;line-height:1.3;color:var(--ink2)}
+.pal-sw i{display:block;height:28px;border-radius:6px;border:1px solid var(--line-strong);background:var(--c)}
+.pal-sw b{font-weight:600;color:var(--ink);font-size:11px}

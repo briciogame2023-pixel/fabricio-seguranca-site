@@ -1,0 +1,46 @@
+/* ==========================================================================
+   INSPEÇÕES SSMA — tokens de design
+   Direção: sóbrio, exato, direto. Neutros grafite (o cinza do logo SIM).
+   O verde-lima do logo SIM é o único acento. Vermelho só para o que venceu.
+   Os nomes antigos (--verde, --verm, --graf…) são mantidos para o CSS original.
+   ========================================================================== */
+:root{
+  /* neutros */
+  --bg:#F3F4F2; --card:#FFFFFF; --surface-2:#F8F9F7; --surface-3:#EDEFEB; --panel2:#EDEFEB;
+  --line:#E2E5E0; --line-strong:#C9CEC7;
+  --ink:#1A1D1B; --ink2:#444B45; --mute:#646C66;
+  /* acento (marca SIM) */
+  --accent:#8CBF4B; --accent-hover:#7FB23F; --accent-on:#14210A;
+  --accent-ink:#3F6B1C; --accent-bg:#EDF3E2; --btn:#4F8222; --btn-hover:#41701B;
+  /* semânticos, só para significado */
+  --ok:#2F7A34; --ok-bg:#E5F0E3; --warn:#7A5200; --warn-bg:#FAF0D6; --danger:#B3261E; --danger-bg:#FBE9E7; --late:#C2473A;
+  --ok-fill:#4F8222; --warn-fill:#C28A1A; --bad-fill:#C2473A;
+  --bar:#D3D8D1; --bar2:#97A199; --bar3:#4A524C;
+  /* nomes herdados do CSS original */
+  --graf:#2A2F2B; --verde:var(--accent); --verde-ink:var(--accent-ink); --verde-bg:var(--accent-bg);
+  --verm:var(--danger); --verm-bg:var(--danger-bg); --ambar:var(--warn); --ambar-bg:var(--warn-bg);
+  --azul:#444B45; --azul-bg:#EDEFEB; --na-bg:#EDEFEB; --onbar:#FFFFFF; --info:#444B45; --info-bg:#EDEFEB;
+  /* tipografia */
+  --f-ui:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --f-display:var(--f-ui);
+  /* espaço e forma (grade de 4px) */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px;
+  --r-sm:6px; --r-md:8px; --r-lg:12px;
+  --ease:cubic-bezier(.2,.7,.2,1); --t-fast:.12s; --t-med:.2s;
+  --sb-w:264px; --sb-w-min:72px; --top-h:56px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111312; --card:#1A1D1B; --surface-2:#161917; --surface-3:#232724; --panel2:#232724;
+  --line:#2B302C; --line-strong:#3E453F; --ink:#ECEFEA; --ink2:#C2C9C1; --mute:#929B93;
+  --accent:#8CBF4B; --accent-ink:#A9D46A; --accent-bg:#232E17; --btn:#8CBF4B; --btn-hover:#A0D060;
+  --ok:#7FC283; --ok-bg:#1B2E1C; --warn:#E0B24A; --warn-bg:#33290F; --danger:#F08A80; --danger-bg:#3A1E1B; --late:#E5675B;
+  --ok-fill:#8CBF4B; --warn-fill:#E0B24A; --bad-fill:#E5675B; --bar:#2E3530; --bar2:#68736B; --bar3:#BFCBC2;
+  --graf:#262B27; --azul:#C2C9C1; --azul-bg:#232724; --na-bg:#232724; --info:#C2C9C1; --info-bg:#232724;
+}}
+:root[data-theme="dark"]{
+  --bg:#111312; --card:#1A1D1B; --surface-2:#161917; --surface-3:#232724; --panel2:#232724;
+  --line:#2B302C; --line-strong:#3E453F; --ink:#ECEFEA; --ink2:#C2C9C1; --mute:#929B93;
+  --accent:#8CBF4B; --accent-ink:#A9D46A; --accent-bg:#232E17; --btn:#8CBF4B; --btn-hover:#A0D060;
+  --ok:#7FC283; --ok-bg:#1B2E1C; --warn:#E0B24A; --warn-bg:#33290F; --danger:#F08A80; --danger-bg:#3A1E1B; --late:#E5675B;
+  --ok-fill:#8CBF4B; --warn-fill:#E0B24A; --bad-fill:#E5675B; --bar:#2E3530; --bar2:#68736B; --bar3:#BFCBC2;
+  --graf:#262B27; --azul:#C2C9C1; --azul-bg:#232724; --na-bg:#232724; --info:#C2C9C1; --info-bg:#232724;
+}
