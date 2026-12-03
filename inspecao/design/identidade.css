@@ -110,3 +110,12 @@ body .occarg .tipo[aria-pressed="true"] .n{background:#fff;color:var(--sel)}
 #drawer .di.on,.nav button[aria-current="page"]{background:var(--sel);color:#fff;border-color:rgba(255,255,255,.28)}
 #drawer .di.on .dic{background:rgba(255,255,255,.2);color:#fff}
 .nav button[aria-current="page"]{border-radius:12px}.nav button[aria-current="page"]::before{display:none}
+
+/* fundo de formas planas para o vidro (só existe quando as ilhas de vidro estão ligadas) */
+#gl-fundo{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;--gl-f1:#BFE3A8;--gl-f2:#BCD6F2;--gl-f3:#CFE6B8;--gl-f4:#C9DDF3}
+#gl-fundo i{position:absolute;border-radius:50%}#gl-fundo b{position:absolute;transform:rotate(-8deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #gl-fundo{--gl-f1:#1A4F82;--gl-f2:#1F5C93;--gl-f3:#17496F;--gl-f4:#1E4F7A}}
+:root[data-theme="dark"] #gl-fundo{--gl-f1:#1A4F82;--gl-f2:#1F5C93;--gl-f3:#17496F;--gl-f4:#1E4F7A}
+/* texto legível sobre vidro escuro (tema escuro) */
+:root[data-theme="dark"] .btn.ok[data-glass-ready],:root[data-theme="dark"] .btn.ok[data-glass-tone="dark"]{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.ok[data-glass-ready]{color:#fff}}

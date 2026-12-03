@@ -165,3 +165,9 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - Embutida em `design/vendor/liquidglass.bundle.js` (98 KB) e ativada só com `LIQUIDGLASS=1 python3 tools/build.py` (`design/liquidglass-camada.js`). O build normal e o artefato não a usam.
 - Limites da biblioteca: o vidro precisa ser **filho direto** de uma raiz; ela rasteriza o restante da página (html-to-image) e desenha em WebGL. Por isso só serviu para menu lateral, topo e barra inferior; não serve para botões e filtros do conteúdo (aninhados e recriados a cada render).
 - Resultado do teste: menu lateral ok mas sem efeito visível de refração; topo quebrou (captura falhou, barra estourou em branco); abrindo o HTML por duplo clique (file://) a captura de fontes falha; ~25 fps em renderização por software. Decisão: não ativar.
+
+## Liquid Glass UI (guia bilalgursen/liquid-glass) — PRÉVIA, não publicada
+- Kit copiado sem alterações em `glass-ui/kit/` (engine WebGL2, dom-snapshot, GlassLayer). Ilhas React em `glass-ui/src/ilhas.tsx` injetam `GlassLayer` por portal em botões, filtros e cards do app (HTML vanilla intacto).
+- Build opcional: `IDENTIDADE=1 GLASSUI=1 python3 tools/build.py` → `dist/inspecoes-ssma.identidade.glassui*.html`. Build padrão (artefato publicado) não muda.
+- Exige WebGL2; sem ele, o app segue com o vidro CSS. Menu lateral e barra superior ficam em azul sólido (vidro só nos botões deles).
+- Fundo de formas planas (`#gl-fundo`) dá o que refratar. Demo: `dist/inspecoes-ssma.glassui.demo.html`.
