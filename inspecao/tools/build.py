@@ -77,6 +77,7 @@ out = orig
 out = out.replace('family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700', 'family=Public+Sans:wght@400;500;600&family=Sora:wght@500;600')
 head, body = out.split('<body>', 1)
 # 3) camada de design depois do CSS original
+LG = os.environ.get('LIQUIDGLASS') == '1'   # prévia: biblioteca Liquid Glass (WebGL) no shell
 IDENT = os.environ.get('IDENTIDADE') == '1'   # prévia da identidade azul-marinho + verde (não publica)
 css_new = (D/'tokens.css').read_text(encoding='utf8') + '\n' + (D/'componentes.css').read_text(encoding='utf8') + '\n' + (D/'dashboard.css').read_text(encoding='utf8')
 if IDENT: css_new += '\n' + (D/'identidade.css').read_text(encoding='utf8')
@@ -87,11 +88,14 @@ body = body[:a] + shell + body[b:]
 # 5) JS da camada de interface ao final do app
 luc_js = '<script>window.__LUC=' + json.dumps(LUC, ensure_ascii=False) + ';</script>\n'
 shell_js = '<script>\n' + (D/'shell.js').read_text(encoding='utf8') + '\n</script>\n<script>\n' + (D/'dashboard.js').read_text(encoding='utf8') + '\n</script>\n' + (('<script>\n' + (D/'identidade.js').read_text(encoding='utf8') + '\n</script>\n') if IDENT else '')
+if LG:
+    lg = (D/'vendor/liquidglass.bundle.js').read_text(encoding='utf8') + '\nwindow.__LG={LiquidGlass};\n' + (D/'liquidglass-camada.js').read_text(encoding='utf8')
+    luc_js += '<script type="module">\n' + lg.replace('</script', '<\\/script') + '\n</script>\n'
 last = body.rindex('</body>')
 body = body[:last] + luc_js + shell_js + body[last:]
 out = head + '<body>' + body
 dist = R/'dist'; dist.mkdir(exist_ok=True)
-SUF = '.identidade' if IDENT else ''
+SUF = ('.identidade' if IDENT else '') + ('.liquidglass' if LG else '')
 (dist/f'inspecoes-ssma{SUF}.html').write_text(out, encoding='utf8')
 print('gerado', dist/f'inspecoes-ssma{SUF}.html', f'{len(out)/1024:.0f} KB')
 

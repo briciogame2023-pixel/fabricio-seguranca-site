@@ -160,3 +160,8 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - Cores: o painel usa só os tokens do app (grafite, verde-SIM, vermelho apenas para vencido); sem paleta própria. Mapa de calor: vermelho <80 %, âmbar 80–90 %, verdes ≥90 %, com texto escolhido por contraste.
 - Painel geral "Detalhado" (antigo Dala preto): bloco de estilo escuro removido; segue o mesmo padrão claro do app.
 - Fonte de números: Sora (Google Fonts) além da Public Sans.
+
+## Teste da biblioteca Liquid Glass (ybouane/liquidglass 1.0.3, MIT) — experimental, desligada por padrão
+- Embutida em `design/vendor/liquidglass.bundle.js` (98 KB) e ativada só com `LIQUIDGLASS=1 python3 tools/build.py` (`design/liquidglass-camada.js`). O build normal e o artefato não a usam.
+- Limites da biblioteca: o vidro precisa ser **filho direto** de uma raiz; ela rasteriza o restante da página (html-to-image) e desenha em WebGL. Por isso só serviu para menu lateral, topo e barra inferior; não serve para botões e filtros do conteúdo (aninhados e recriados a cada render).
+- Resultado do teste: menu lateral ok mas sem efeito visível de refração; topo quebrou (captura falhou, barra estourou em branco); abrindo o HTML por duplo clique (file://) a captura de fontes falha; ~25 fps em renderização por software. Decisão: não ativar.
