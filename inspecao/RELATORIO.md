@@ -185,3 +185,7 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - Só visual: tokens (paleta do prompt, tema escuro nos dois modos), fundo único com ondas verde-limão, vidro em 3 níveis, menus, botões em gradiente, formulários, tabelas, status, gráficos, modais, movimento (esqueleto ao rolar, indicador luminoso da barra inferior) e mobile.
 - HTML, JS de negócio, dados, permissões e navegação intactos. Reaproveita `moderno.js` (efeitos de carregamento/indicador), que só manipula classes.
 - `dashboard.css`: `.ex-top` agora `flex column` com a "Situação geral" primeiro, preservando a ordem original do build padrão.
+
+### Neon Glass — tema claro
+- `neon.css` §13: vidro branco translúcido sobre fundo claro (luz verde/ciano e ondas), texto azul profundo, verde mais escuro para texto e gráficos (contraste), botões mantêm o gradiente. Menu lateral, topo e barra inferior permanecem em vidro escuro (âncora da marca).
+- Vale com Tema = Claro e com Automático quando o sistema está claro; Escuro e Automático (sistema escuro) mantêm o visual anterior.
