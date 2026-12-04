@@ -40,7 +40,7 @@ const ids = new WeakMap<HTMLElement, number>()
 const idOf = (e: HTMLElement) => { let i = ids.get(e); if (!i) ids.set(e, (i = ++seq)); return i }
 function Camada({ host, cfg }: { host: HTMLElement; cfg: Cfg }) {
   const dark = isDark()
-  const azul = cssVar('--shell-azul', dark ? '#0E4A7E' : '#0F5FA8')
+  const azul = cssVar('--shell-azul', dark ? '#005A8F' : '#0072B4')
   const optics: GlassOptics | undefined = cfg.kind === 'shell'
     ? { ...CARD_OPTICS, tintColor: azul, dark: { tintColor: azul, tint: 0.9, borderColor: '#ffffff', borderAlpha: 0.25, outlineColor: '#000000', outlineAlpha: 0.1 } }
     : cfg.kind === 'card'
