@@ -1628,6 +1628,30 @@ main .seg button,main .ex-tabs button{border-radius:var(--m-r-ctl)}
 @media (prefers-reduced-motion:no-preference){main .gcard,main .btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 
+/* ==========================================================================
+   Botão central da barra inferior (celular): efeito vidro estilo "glass effect".
+   Sobe um pouco acima da barra para o conteúdo aparecer por baixo (translucidez real).
+   A barra perde o desfoque próprio: um backdrop-filter aninhado só enxergaria a barra.
+   ========================================================================== */
+.nav-in{-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
+.nav .plus{
+  position:relative;z-index:1;transform:translateY(-14px);min-height:56px;border-radius:20px;color:#fff;
+  background:linear-gradient(165deg,rgba(0,102,160,.64) 0%,rgba(0,90,143,.74) 100%);
+  border:1px solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 14px rgba(255,255,255,.12),0 10px 22px -8px rgba(0,40,80,.55);
+  transition:transform var(--dur-fast,120ms) ease,box-shadow var(--dur-fast,120ms) ease}
+.nav .plus::after{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:19px 19px 40% 40%;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+.nav .plus svg{position:relative;z-index:1;width:22px;height:22px;stroke-width:2}
+.nav .plus:active{transform:translateY(-12px) scale(.97)}
+.nav .plus[aria-current="page"]{background:linear-gradient(165deg,rgba(0,122,56,.7),rgba(0,98,45,.8));border-color:rgba(255,255,255,.7)}
+.nav .plus[aria-current="page"]::before{display:none}
+.nav .plus:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav .plus{background:#0A6BA8}}
+@media (prefers-reduced-transparency:reduce){.nav .plus{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0A6BA8}.nav .plus::after{display:none}}
+@media (prefers-reduced-motion:reduce){.nav .plus{transition:none}}
+
 </style>
 </head>
 <body>
@@ -9319,5 +9343,5 @@ bind.inicio=()=>{
 })();
 
 </script>
-<div style="position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#0072B4;color:#fff;font:12px Inter,sans-serif;padding:5px 12px;border-radius:99px;pointer-events:none">Prévia design moderno · dados de exemplo · nada é salvo</div></body>
+<div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:99999;background:#0072B4;color:#fff;font:11px Inter,sans-serif;padding:3px 10px;border-radius:99px;pointer-events:none;white-space:nowrap">Prévia moderno · dados de exemplo</div></body>
 </html>
