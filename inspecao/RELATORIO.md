@@ -175,3 +175,7 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 ## Design moderno (skills dashboard-design + unslop) — PRÉVIA, não publicada
 - `design/moderno.css` (build: `IDENTIDADE=1 MODERNO=1 python3 tools/build.py`). Layout B: conformidade (anel + curva) à esquerda, painel de prioridades à direita com faixa de semáforo. Cards sólidos com linha fina, sem aurora/blur, KPIs sem miniaturas; vidro só nos botões (`GLASSUI=1`).
 - `dashboard.js`: `destaque` e `situacao` agora ficam dentro de `.ex-top` (`display:contents` no build padrão, então nada muda no artefato publicado).
+
+## Moderno interativo (vidro nos cards + carregamento ao rolar) — PRÉVIA
+- `moderno.css`: cards em vidro suave (blur 22 px, 50% de transparência) sobre fundo colorido; hover sobe 2 px e brilho segue o ponteiro; esqueleto de carregamento (`.mo-sk`).
+- `moderno.js`: IntersectionObserver revela cada card do painel ao entrar na tela (esqueleto → conteúdo, escalonado); re-arma após re-renderizações; respeita `prefers-reduced-motion`; garantia de 9 s para nunca ficar preso.
