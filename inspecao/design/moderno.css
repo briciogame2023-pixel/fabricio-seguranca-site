@@ -73,25 +73,33 @@ main .seg button,main .ex-tabs button{border-radius:var(--m-r-ctl)}
 :focus-visible{outline:2px solid var(--azul);outline-offset:2px}
 
 /* ==========================================================================
-   Botão central da barra inferior (celular): efeito vidro estilo "glass effect".
-   Sobe um pouco acima da barra para o conteúdo aparecer por baixo (translucidez real).
-   A barra perde o desfoque próprio: um backdrop-filter aninhado só enxergaria a barra.
+   Barra inferior (celular) em vidro transparente + indicador de vidro que
+   desliza até o botão selecionado (moderno.js posiciona o indicador).
    ========================================================================== */
-.nav-in{-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible}
-.nav .plus{
-  position:relative;z-index:1;transform:translateY(-14px);min-height:56px;border-radius:20px;color:#fff;
-  background:linear-gradient(165deg,rgba(0,102,160,.64) 0%,rgba(0,90,143,.74) 100%);
-  border:1px solid rgba(255,255,255,.6);
-  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 0 14px rgba(255,255,255,.12),0 10px 22px -8px rgba(0,40,80,.55);
-  transition:transform var(--dur-fast,120ms) ease,box-shadow var(--dur-fast,120ms) ease}
-.nav .plus::after{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:19px 19px 40% 40%;
-  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
-.nav .plus svg{position:relative;z-index:1;width:22px;height:22px;stroke-width:2}
-.nav .plus:active{transform:translateY(-12px) scale(.97)}
-.nav .plus[aria-current="page"]{background:linear-gradient(165deg,rgba(0,122,56,.7),rgba(0,98,45,.8));border-color:rgba(255,255,255,.7)}
-.nav .plus[aria-current="page"]::before{display:none}
-.nav .plus:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav .plus{background:#0A6BA8}}
-@media (prefers-reduced-transparency:reduce){.nav .plus{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0A6BA8}.nav .plus::after{display:none}}
-@media (prefers-reduced-motion:reduce){.nav .plus{transition:none}}
+.nav{--gl-bg:rgba(255,255,255,.46);--gl-edge:rgba(255,255,255,.75);--gl-ink:#0A2A3F;--gl-sel-bg:rgba(0,114,180,.2);--gl-sel-edge:rgba(0,114,180,.5);--gl-sel-ink:#004A78}
+:root[data-theme="dark"] .nav{--gl-bg:rgba(14,37,53,.5);--gl-edge:rgba(255,255,255,.28);--gl-ink:#F2F8FB;--gl-sel-bg:rgba(255,255,255,.18);--gl-sel-edge:rgba(255,255,255,.55);--gl-sel-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav{--gl-bg:rgba(14,37,53,.5);--gl-edge:rgba(255,255,255,.28);--gl-ink:#F2F8FB;--gl-sel-bg:rgba(255,255,255,.18);--gl-sel-edge:rgba(255,255,255,.55);--gl-sel-ink:#FFFFFF}}
+.nav .nav-in{position:relative;overflow:hidden;background:var(--gl-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  border:1px solid var(--gl-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 30px -12px rgba(0,40,80,.4)}
+.nav button{position:relative;z-index:1;color:var(--gl-ink);background:transparent;transition:color var(--dur-fast,120ms) ease}
+.nav button svg{stroke:currentColor;color:inherit}
+.nav .nav-in button{--ink:var(--gl-ink);--mute:var(--gl-ink)}
+/* selecionado: o texto fica no tom do vidro; o fundo é o indicador deslizante */
+.nav .nav-in button[aria-current="page"]{background:transparent;color:var(--gl-sel-ink);font-weight:600;border-color:transparent}
+.nav .nav-in button[aria-current="page"]::before{display:none}
+.nav .plus svg{width:20px;height:20px;stroke-width:1.6}
+.nav-glass{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:20px;pointer-events:none;overflow:hidden;
+  background:var(--gl-sel-bg);border:1px solid var(--gl-sel-edge);
+  -webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -6px 12px rgba(255,255,255,.12),0 6px 14px -6px rgba(0,60,110,.45);
+  transform:var(--tx,none);transition:transform 340ms cubic-bezier(.34,1.35,.5,1),width 340ms cubic-bezier(.34,1.35,.5,1)}
+.nav-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%)}
+.nav-glass.brilho::after{animation:glassBrilho 520ms ease-out}
+@keyframes glassBrilho{to{transform:translateX(120%)}}
+.nav-glass.aperta{transform:var(--tx) scale(.94,.9)}
+.nav-glass::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav .nav-in{background:var(--shell,#0072B4)}.nav{--gl-ink:#fff;--gl-sel-ink:#fff;--gl-sel-bg:rgba(255,255,255,.22)}}
+@media (prefers-reduced-transparency:reduce){.nav .nav-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+@media (prefers-reduced-motion:reduce){.nav-glass{transition:none}.nav-glass.brilho::after{animation:none}}

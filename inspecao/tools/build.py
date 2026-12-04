@@ -90,7 +90,7 @@ a = body.index('<header class="top">'); b = body.index('</nav>', a) + len('</nav
 body = body[:a] + shell + body[b:]
 # 5) JS da camada de interface ao final do app
 luc_js = '<script>window.__LUC=' + json.dumps(LUC, ensure_ascii=False) + ';</script>\n'
-shell_js = '<script>\n' + (D/'shell.js').read_text(encoding='utf8') + '\n</script>\n<script>\n' + (D/'dashboard.js').read_text(encoding='utf8') + '\n</script>\n' + (('<script>\n' + (D/'identidade.js').read_text(encoding='utf8') + '\n</script>\n') if IDENT else '')
+shell_js = '<script>\n' + (D/'shell.js').read_text(encoding='utf8') + '\n</script>\n<script>\n' + (D/'dashboard.js').read_text(encoding='utf8') + '\n</script>\n' + (('<script>\n' + (D/'identidade.js').read_text(encoding='utf8') + '\n</script>\n') if IDENT else '') + (('<script>\n' + (D/'moderno.js').read_text(encoding='utf8') + '\n</script>\n') if MOD else '')
 if GUI:
     luc_js += '<script>\n' + (R/'glass-ui/dist/glass-ilhas.js').read_text(encoding='utf8').replace('</script','<\\/script') + '\n</script>\n'
 if LG:
