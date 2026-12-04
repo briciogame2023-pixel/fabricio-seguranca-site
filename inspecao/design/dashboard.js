@@ -259,7 +259,7 @@ function corpoExec(F){
   const D=mapaDados(F,pm);PXE.model={m,pm,D,F};
   const intro=!PXE.played&&(INSP.length||ACOES.length)>0;
   let h=`<div class="pxe${intro?" pxe-intro":""}" id="pxe" style="--aur:-${Math.round((performance.now()-PXE.t0)/1000)}s"><div class="pxe-aurora" aria-hidden="true"><i></i><i></i><i></i></div>${intro?BOOT:""}<div class="pxe-in">`;
-  h+=filtros(F)+avisoFiltro(F)+situacao(m)+destaque(m,pm)+faixa(m,pm)+`<div class="ex-grid">`;
+  h+=filtros(F)+avisoFiltro(F)+`<div class="ex-top">`+destaque(m,pm)+situacao(m)+`</div>`+faixa(m,pm)+`<div class="ex-grid">`;
   /* área (compara todas) */
   const ia={};mA.ins.forEach(i=>{const k=i.area||"Sem área";ia[k]=ia[k]||{n:0,c:0,a:0,nc:0};ia[k].n++;ia[k].c+=i.totais.conformes;ia[k].a+=i.totais.aplicaveis});
   mA.ncs.forEach(x=>{const k=x.i.area||"Sem área";ia[k]=ia[k]||{n:0,c:0,a:0,nc:0};ia[k].nc++});

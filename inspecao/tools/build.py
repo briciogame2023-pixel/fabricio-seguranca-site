@@ -82,6 +82,8 @@ LG = os.environ.get('LIQUIDGLASS') == '1'   # prévia: biblioteca Liquid Glass (
 IDENT = os.environ.get('IDENTIDADE') == '1'   # prévia da identidade azul-marinho + verde (não publica)
 css_new = (D/'tokens.css').read_text(encoding='utf8') + '\n' + (D/'componentes.css').read_text(encoding='utf8') + '\n' + (D/'dashboard.css').read_text(encoding='utf8')
 if IDENT: css_new += '\n' + (D/'identidade.css').read_text(encoding='utf8')
+MOD = os.environ.get('MODERNO') == '1'
+if MOD: css_new += '\n' + (D/'moderno.css').read_text(encoding='utf8')
 head = head.replace('</head>', '<style id="camada-design">\n'+css_new+'\n</style>\n</head>')
 # 4) shell novo: do <header class="top"> até o fim do <nav class="nav">…</nav>
 a = body.index('<header class="top">'); b = body.index('</nav>', a) + len('</nav>')
@@ -98,7 +100,7 @@ last = body.rindex('</body>')
 body = body[:last] + luc_js + shell_js + body[last:]
 out = head + '<body>' + body
 dist = R/'dist'; dist.mkdir(exist_ok=True)
-SUF = ('.identidade' if IDENT else '') + ('.liquidglass' if LG else '') + ('.glassui' if GUI else '')
+SUF = ('.identidade' if IDENT else '') + ('.moderno' if MOD else '') + ('.liquidglass' if LG else '') + ('.glassui' if GUI else '')
 (dist/f'inspecoes-ssma{SUF}.html').write_text(out, encoding='utf8')
 print('gerado', dist/f'inspecoes-ssma{SUF}.html', f'{len(out)/1024:.0f} KB')
 

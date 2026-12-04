@@ -171,3 +171,7 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 - Build opcional: `IDENTIDADE=1 GLASSUI=1 python3 tools/build.py` → `dist/inspecoes-ssma.identidade.glassui*.html`. Build padrão (artefato publicado) não muda.
 - Exige WebGL2; sem ele, o app segue com o vidro CSS. Menu lateral e barra superior ficam em azul sólido (vidro só nos botões deles).
 - Fundo de formas planas (`#gl-fundo`) dá o que refratar. Demo: `dist/inspecoes-ssma.glassui.demo.html`.
+
+## Design moderno (skills dashboard-design + unslop) — PRÉVIA, não publicada
+- `design/moderno.css` (build: `IDENTIDADE=1 MODERNO=1 python3 tools/build.py`). Layout B: conformidade (anel + curva) à esquerda, painel de prioridades à direita com faixa de semáforo. Cards sólidos com linha fina, sem aurora/blur, KPIs sem miniaturas; vidro só nos botões (`GLASSUI=1`).
+- `dashboard.js`: `destaque` e `situacao` agora ficam dentro de `.ex-top` (`display:contents` no build padrão, então nada muda no artefato publicado).

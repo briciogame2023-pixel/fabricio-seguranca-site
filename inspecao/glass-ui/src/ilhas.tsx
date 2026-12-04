@@ -10,7 +10,7 @@ import { GlassLayer, type GlassOptics } from '../kit/glass-layer'
 type Cfg = { material: 'clear' | 'tinted'; kind: 'card' | 'button' | 'shell'; tint?: number }
 
 /* ---- o que vira vidro (seletores do app) ---- */
-const CARDS = 'main .gcard, main .card, main .kpi, main .fbox, main .ex-sit, main .acid, main .ex-strip, .pop, .mbox, .pal-box, .lg-card'
+const CARDS = '.lg-card' /* vidro só nos botões (decisão do Fabrício); cards ficam sólidos */
 const BUTTONS_CLEAR = '.btn.alt, .btn.sm, .menu, .tema, .sino, .cfg, .eu, .busca, .voltar, .ftog, .seg button, .stbtns button, .qa button, .ans button, .ex-tabs button, .stcards button, .ex-fsel select, .acbox button'
 const BUTTONS_TINTED = '.btn, .fchip'
 const SHELL = '.nav-in, #drawer, .top'
