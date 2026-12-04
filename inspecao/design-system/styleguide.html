@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Design system · Inspeções SSMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Inspeções SSMA — tokens do design system (mobile-first)
+   Camadas: 1) primitivos da marca  2) tokens semânticos (claro/escuro)
+   3) escala (espaço, raio, tipo, movimento). Componentes só usam tokens semânticos.
+   ========================================================================== */
+:root{
+  /* 1. primitivos da marca (paleta da empresa) */
+  --p-blue-600:#0072B4; --p-blue-700:#006A99; --p-blue-800:#005A8F; --p-blue-500:#0086C1; --p-blue-300:#6DCEF5; --p-blue-100:#DDF0FA;
+  --p-green-600:#00A551; --p-green-700:#007A38; --p-green-400:#4FE08A; --p-green-100:#DDF5E7; --p-green-900:#0F4A38;
+  --p-red-600:#B8141E; --p-red-500:#EC1C24; --p-red-300:#FF8F93; --p-red-100:#FDE3E4; --p-red-900:#4A2431;
+  --p-amber-500:#FCB813; --p-amber-700:#7A4A00; --p-amber-300:#FCC956; --p-amber-100:#FFF1CC; --p-amber-900:#4A3A10;
+  --p-orange-500:#F48120;
+  --p-gray-50:#F2F7FA; --p-gray-100:#E6F0F6; --p-gray-200:#D9E6EE; --p-gray-500:#7A93A5; --p-gray-600:#496578; --p-gray-700:#2D4A5E; --p-gray-900:#0A2A3F;
+
+  /* 3. escala */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --r-ctl:8px; --r-card:12px; --r-sheet:20px; --r-pill:999px;
+  --touch:48px;                 /* alvo mínimo de toque (Android 48dp; iOS 44pt coberto) */
+  --icon:24px; --icon-sm:20px; --icon-stroke:1.75;
+  --f-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-display:40px;
+  --lh-tight:1.2; --lh-base:1.5;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600;
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:300ms; --ease:cubic-bezier(.2,0,0,1);
+  --z-nav:20; --z-sheet:40; --z-toast:60;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+/* 2. semânticos — claro */
+:root{
+  --bg:var(--p-gray-50); --surface:#FFFFFF; --surface-2:var(--p-gray-100);
+  --border:var(--p-gray-200); --border-ctl:var(--p-gray-500);   /* borda de controle ≥ 3:1 */
+  --text:var(--p-gray-900); --text-2:var(--p-gray-700); --text-3:var(--p-gray-600);
+  --brand:var(--p-blue-600); --brand-strong:var(--p-blue-800); --on-brand:#FFFFFF; --brand-soft:var(--p-blue-100);
+  --action:var(--p-green-700); --action-press:#006030; --on-action:#FFFFFF;
+  --ok:var(--p-green-700); --ok-bg:var(--p-green-100); --ok-fill:var(--p-green-600);
+  --nc:var(--p-red-600); --nc-bg:var(--p-red-100); --nc-fill:var(--p-red-500);
+  --warn:var(--p-amber-700); --warn-bg:var(--p-amber-100); --warn-fill:var(--p-amber-500);
+  --info:var(--p-blue-600); --info-bg:var(--p-blue-100);
+  --na:var(--p-gray-600); --na-bg:var(--p-gray-100);
+  --focus:var(--p-blue-600); --scrim:rgba(10,42,63,.56);
+  --shadow-sheet:0 -8px 32px rgba(0,50,80,.18);
+  color-scheme:light;
+}
+/* escuro (valores próprios, nunca herdados do claro) */
+:root[data-theme="dark"]{
+  --bg:#0E2535; --surface:#143247; --surface-2:#1B4160;
+  --border:rgba(255,255,255,.14); --border-ctl:#6FA0BF;
+  --text:#F2F8FB; --text-2:#D0E3EE; --text-3:#A9C6D8;
+  --brand:var(--p-blue-300); --brand-strong:#8FE5FF; --on-brand:#06293D; --brand-soft:#1B4160;
+  --action:var(--p-green-600); --action-press:#00B85A; --on-action:#04251A;
+  --ok:var(--p-green-400); --ok-bg:var(--p-green-900); --ok-fill:var(--p-green-600);
+  --nc:var(--p-red-300); --nc-bg:var(--p-red-900); --nc-fill:var(--p-red-500);
+  --warn:var(--p-amber-300); --warn-bg:var(--p-amber-900); --warn-fill:var(--p-amber-500);
+  --info:var(--p-blue-300); --info-bg:#1B4160;
+  --na:var(--text-3); --na-bg:#1B4160;
+  --focus:var(--p-blue-300); --scrim:rgba(0,12,22,.72);
+  --shadow-sheet:0 -8px 32px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2535; --surface:#143247; --surface-2:#1B4160; --border:rgba(255,255,255,.14); --border-ctl:#6FA0BF;
+  --text:#F2F8FB; --text-2:#D0E3EE; --text-3:#A9C6D8; --brand:var(--p-blue-300); --brand-strong:#8FE5FF; --on-brand:#06293D; --brand-soft:#1B4160;
+  --action:var(--p-green-600); --action-press:#00B85A; --on-action:#04251A;
+  --ok:var(--p-green-400); --ok-bg:var(--p-green-900); --nc:var(--p-red-300); --nc-bg:var(--p-red-900);
+  --warn:var(--p-amber-300); --warn-bg:var(--p-amber-900); --info:var(--p-blue-300); --info-bg:#1B4160; --na:var(--text-3); --na-bg:#1B4160;
+  --focus:var(--p-blue-300); --scrim:rgba(0,12,22,.72); --shadow-sheet:0 -8px 32px rgba(0,0,0,.5); color-scheme:dark;
+}}
+@media (prefers-reduced-motion:reduce){:root{--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms}}
+/* texto grande do sistema: nada fixo em px de altura */
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fw-regular) var(--fs-base)/var(--lh-base) var(--f-sans);-webkit-text-size-adjust:100%}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- componentes (só tokens semânticos) ---------- */
+*{box-sizing:border-box}
+.ic{width:var(--icon);height:var(--icon);flex:none;fill:none;stroke:currentColor;stroke-width:var(--icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:var(--icon-sm);height:var(--icon-sm)}
+.tnum{font-variant-numeric:tabular-nums}
+/* página do guia */
+.sg{max-width:720px;margin:0 auto;padding:var(--sp-4) var(--sp-4) var(--sp-12)}
+@media (min-width:768px){.sg{padding:var(--sp-8) var(--sp-8) 64px}}
+.sg h1{font-size:var(--fs-2xl);line-height:var(--lh-tight);font-weight:var(--fw-semibold);margin:var(--sp-4) 0 var(--sp-2)}
+.sg h2{font-size:var(--fs-xl);font-weight:var(--fw-semibold);margin:var(--sp-12) 0 var(--sp-2);padding-top:var(--sp-4);border-top:1px solid var(--border)}
+.sg h3{font-size:var(--fs-base);font-weight:var(--fw-semibold);margin:var(--sp-6) 0 var(--sp-2)}
+.sg p,.sg li{color:var(--text-2)}.sg .lead{font-size:var(--fs-lg);color:var(--text-2);margin:0 0 var(--sp-4)}
+.sg code{font:var(--fs-sm) ui-monospace,Menlo,monospace;background:var(--surface-2);padding:2px 6px;border-radius:4px;color:var(--text)}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.themebtn{position:sticky;top:var(--sp-2);z-index:5;margin-left:auto;display:flex}
+/* swatches */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:var(--sp-2)}
+.sw div{border:1px solid var(--border);border-radius:var(--r-ctl);overflow:hidden;background:var(--surface);font-size:var(--fs-xs);color:var(--text-2)}
+.sw i{display:block;height:40px;background:var(--c)}.sw span{display:block;padding:var(--sp-2)}.sw b{display:block;color:var(--text);font-weight:var(--fw-medium)}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--touch);padding:0 var(--sp-5);border-radius:var(--r-ctl);border:1px solid transparent;font:var(--fw-medium) var(--fs-base)/1 var(--f-sans);cursor:pointer;text-decoration:none;transition:background-color var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),opacity var(--dur-fast) var(--ease)}
+.btn.primary{background:var(--action);color:var(--on-action)}.btn.primary:active{background:var(--action-press)}
+.btn.secondary{background:var(--surface);color:var(--text);border-color:var(--border-ctl)}.btn.secondary:active{background:var(--surface-2)}
+.btn.brand{background:var(--brand);color:var(--on-brand)}
+.btn.danger{background:var(--nc-bg);color:var(--nc);border-color:var(--nc)}
+.btn.ghost{background:transparent;color:var(--brand)}.btn.ghost:active{background:var(--brand-soft)}
+.btn.block{display:flex;width:100%}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.btn.loading{pointer-events:none}.btn.loading::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.btn.loading::before{animation:none}}
+.iconbtn{width:var(--touch);height:var(--touch);display:inline-grid;place-items:center;border-radius:var(--r-ctl);border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer}
+.iconbtn:active{background:var(--surface-2)}
+/* chips de status: sempre ícone + texto (cor nunca sozinha) */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 var(--sp-3);border-radius:var(--r-pill);font-size:var(--fs-sm);font-weight:var(--fw-medium);white-space:nowrap}
+.chip .ic{width:16px;height:16px}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}.chip.nc{background:var(--nc-bg);color:var(--nc)}.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.info{background:var(--info-bg);color:var(--info)}.chip.na{background:var(--na-bg);color:var(--na)}
+/* barra do app + navegação inferior (≤5 itens) */
+.phone{border:1px solid var(--border);border-radius:var(--r-sheet);overflow:hidden;background:var(--bg);max-width:390px;margin:0 auto;position:relative}
+.appbar{display:flex;align-items:center;gap:var(--sp-2);min-height:56px;padding:var(--safe-t) var(--sp-2) 0 var(--sp-4);background:var(--brand-strong);color:#fff}
+:root[data-theme="dark"] .appbar{background:#005A8F;color:#fff}
+.appbar h4{margin:0;flex:1;font-size:var(--fs-lg);font-weight:var(--fw-semibold)}.appbar .iconbtn{color:#fff}.appbar .iconbtn:active{background:rgba(255,255,255,.18)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--border);padding-bottom:var(--safe-b)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:var(--sp-2) 0;color:var(--text-3);font-size:var(--fs-xs);font-weight:var(--fw-medium);text-decoration:none;position:relative}
+.tab[aria-current="page"]{color:var(--brand)}.tab[aria-current="page"]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--brand)}
+.screen{padding:var(--sp-4);display:grid;gap:var(--sp-3);align-content:start}
+/* cartão de inspeção / lista */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:var(--sp-4);display:grid;gap:var(--sp-3)}
+.card h5{margin:0;font-size:var(--fs-base);font-weight:var(--fw-semibold);color:var(--text)}.card small{color:var(--text-3);font-size:var(--fs-sm)}
+.li{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--touch);padding:var(--sp-2) 0;color:var(--text)}
+.li+.li{border-top:1px solid var(--border)}.li .grow{flex:1;min-width:0}.li .grow b{display:block;font-weight:var(--fw-medium)}.li .grow span{font-size:var(--fs-sm);color:var(--text-3)}
+/* KPI + bullet (valor, meta, faixas rotuladas) */
+.kpi{display:grid;gap:var(--sp-1)}.kpi .l{font-size:var(--fs-sm);color:var(--text-3)}.kpi .v{font-size:var(--fs-display);line-height:1;font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums}
+.kpi .d{font-size:var(--fs-sm);color:var(--text-2)}
+.bullet{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--nc-bg) 0 80%,var(--warn-bg) 80% 90%,var(--ok-bg) 90% 100%);border:1px solid var(--border)}
+.bullet i{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:var(--brand);width:var(--v)}
+.bullet b{position:absolute;top:-4px;bottom:-4px;left:90%;width:3px;background:var(--text);border-radius:2px}
+.legend{display:flex;gap:var(--sp-4);font-size:var(--fs-xs);color:var(--text-3);flex-wrap:wrap}
+/* progresso da inspeção */
+.prog{display:grid;gap:var(--sp-2)}.prog .t{display:flex;justify-content:space-between;font-size:var(--fs-sm);color:var(--text-2)}
+.bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden}.bar i{display:block;height:100%;width:var(--v);background:var(--action);border-radius:4px}
+/* resposta do checklist: 3 alvos grandes, ícone + rótulo */
+.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)}
+.ans button{min-height:var(--touch);display:flex;align-items:center;justify-content:center;gap:6px;border-radius:var(--r-ctl);border:1.5px solid var(--border-ctl);background:var(--surface);color:var(--text);font:var(--fw-medium) var(--fs-sm)/1 var(--f-sans);cursor:pointer;transition:background-color var(--dur-fast) var(--ease)}
+.ans button[aria-pressed="true"].c{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.ans button[aria-pressed="true"].n{background:var(--nc-bg);border-color:var(--nc);color:var(--nc)}
+.ans button[aria-pressed="true"].a{background:var(--na-bg);border-color:var(--na);color:var(--na)}
+.item{display:grid;gap:var(--sp-3)}.item .q{font-weight:var(--fw-medium);color:var(--text)}.item .n{font-size:var(--fs-sm);color:var(--text-3)}
+/* formulário */
+.field{display:grid;gap:var(--sp-1)}.field label{font-size:var(--fs-sm);font-weight:var(--fw-medium);color:var(--text)}
+.field .hint{font-size:var(--fs-sm);color:var(--text-3)}.field .err{display:flex;gap:6px;align-items:center;font-size:var(--fs-sm);color:var(--nc)}
+.in{width:100%;min-height:var(--touch);padding:0 var(--sp-3);border-radius:var(--r-ctl);border:1px solid var(--border-ctl);background:var(--surface);color:var(--text);font:var(--fw-regular) var(--fs-base)/1.5 var(--f-sans)}
+textarea.in{min-height:96px;padding:var(--sp-3);resize:vertical}.in[aria-invalid="true"]{border-color:var(--nc);border-width:2px}
+.photo{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--touch);padding:var(--sp-3);border:1.5px dashed var(--border-ctl);border-radius:var(--r-ctl);color:var(--text-2);background:transparent;width:100%;font:var(--fw-medium) var(--fs-sm) var(--f-sans);cursor:pointer}
+/* bottom sheet, toast, estado vazio, offline */
+.sheet{background:var(--surface);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:var(--shadow-sheet);padding:var(--sp-2) var(--sp-4) calc(var(--sp-4) + var(--safe-b));display:grid;gap:var(--sp-3)}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--border-ctl);margin:0 auto var(--sp-2)}
+.scrimdemo{background:var(--scrim);padding-top:var(--sp-8)}
+.toast{display:flex;gap:var(--sp-3);align-items:center;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-card);background:var(--text);color:var(--bg);font-size:var(--fs-sm)}
+.toast .ic{color:var(--ok-fill)}
+.empty{display:grid;justify-items:center;text-align:center;gap:var(--sp-2);padding:var(--sp-8) var(--sp-4);color:var(--text-2)}.empty .ic{width:40px;height:40px;color:var(--text-3)}.empty b{color:var(--text);font-size:var(--fs-lg)}
+.offline{display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-2) var(--sp-4);background:var(--warn-bg);color:var(--warn);font-size:var(--fs-sm);font-weight:var(--fw-medium)}
+.skel{height:16px;border-radius:4px;background:var(--surface-2)}
+.cta{position:sticky;bottom:0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + var(--safe-b));background:var(--bg);border-top:1px solid var(--border)}
+table.t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}table.t th,table.t td{text-align:left;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--border);color:var(--text-2)}table.t th{color:var(--text);font-weight:var(--fw-medium)}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-ctl)}
+.do,.dont{padding:var(--sp-3);border-radius:var(--r-ctl);font-size:var(--fs-sm)}.do{background:var(--ok-bg);color:var(--ok)}.dont{background:var(--nc-bg);color:var(--nc)}
+.two{display:grid;gap:var(--sp-2)}@media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 14l2 2 4-4"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="m2 2 20 20M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.31-.2M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5"/></symbol>
+</defs></svg>
+<main class="sg" id="topo">
+<div class="themebtn"><button class="btn secondary" id="tema" type="button" aria-pressed="false"><svg class="ic sm" aria-hidden="true"><use href="#i-clock"/></svg><span>Tema escuro</span></button></div>
+<p class="chip info"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Design system v1 · mobile-first</p>
+<h1>Inspeções SSMA</h1>
+<p class="lead">Sistema de design para inspeção de segurança em campo: uma mão, luz forte, luva, pouca atenção na tela. Tudo parte de 375 px.</p>
+
+<h2>1. Princípios</h2>
+<ul>
+<li><b>Campo primeiro.</b> Alvos de 48 px, ação principal ao alcance do polegar, contraste alto para sol e galpão escuro.</li>
+<li><b>Cor nunca fala sozinha.</b> Todo status leva ícone e palavra (Conforme, Não conforme, N/A).</li>
+<li><b>Sem sinal também funciona.</b> Estados de offline, salvando e erro são parte do sistema, não exceção.</li>
+<li><b>Calmo até haver problema.</b> Azul e verde estruturam; vermelho e amarelo só marcam o que exige ação.</li>
+</ul>
+
+<h2>2. Cores</h2>
+<p>Paleta da empresa em dois níveis: primitivos (valores) e semânticos (função). Componentes usam só os semânticos, por isso o tema escuro troca valores sem tocar em componente.</p>
+<h3>Semânticos (mudam com o tema)</h3>
+<div class="sw" id="sw-sem"></div>
+<h3>Primitivos da marca</h3>
+<div class="sw" id="sw-pri"></div>
+<h3>Proporção de uso</h3>
+<p>~70% neutros (fundo, cartão, texto), ~20% azul (barra, navegação, informação), ~10% verde (ação principal e seleção). Vermelho e amarelo: somente status.</p>
+
+<h2>3. Tipografia</h2>
+<div class="box">
+<div style="font-size:var(--fs-display);line-height:1.1;font-weight:600">88,6%</div><small style="color:var(--text-3)">Número de destaque · 40/44 · 600 · tabular</small>
+<div style="font-size:var(--fs-2xl);font-weight:600;line-height:1.2">Título de tela</div><small style="color:var(--text-3)">28/34 · 600</small>
+<div style="font-size:var(--fs-xl);font-weight:600">Título de seção</div><small style="color:var(--text-3)">22/28 · 600</small>
+<div style="font-size:var(--fs-base)">Texto de leitura e campos. Mínimo 16 px no celular, para não ampliar sozinho no iOS.</div><small style="color:var(--text-3)">16/24 · 400 · apoio 14 px · legenda 12 px</small>
+</div>
+<p>Família única: <b>Inter</b> (pesos 400, 500, 600), com fonte do sistema como reserva para uso offline. Respeita o tamanho de texto do aparelho; nada de altura fixa em px em texto.</p>
+
+<h2>4. Espaço, raio e toque</h2>
+<div class="box">
+<div class="row" aria-label="Escala de espaço"><span class="chip na tnum">4</span><span class="chip na tnum">8</span><span class="chip na tnum">12</span><span class="chip na tnum">16</span><span class="chip na tnum">24</span><span class="chip na tnum">32</span><span class="chip na tnum">48</span></div>
+<p style="margin:0">Ritmo de 4 px. Margem lateral da tela 16 px (24 em tablet), espaço entre cartões 12, entre seções 24 a 32.</p>
+<div class="row"><span style="width:56px;height:56px;border:1px solid var(--border-ctl);border-radius:8px;display:grid;place-items:center;font-size:12px">8</span><span style="width:56px;height:56px;border:1px solid var(--border-ctl);border-radius:12px;display:grid;place-items:center;font-size:12px">12</span><span style="width:56px;height:56px;border:1px solid var(--border-ctl);border-radius:20px;display:grid;place-items:center;font-size:12px">20</span></div>
+<p style="margin:0">Raios: controle 8, cartão 12, folha inferior 20. Alvo mínimo de toque: <b>48 px</b>, com 8 px entre alvos vizinhos.</p>
+</div>
+
+<h2>5. Ícones</h2>
+<p>Um só conjunto de traço (estilo Lucide), 24 px, traço 1,75, sem emoji. Ícone ao lado de texto é decorativo (<code>aria-hidden</code>); ícone sozinho leva nome acessível.</p>
+<div class="box"><div class="row" id="icons"></div></div>
+
+<h2>6. Botões</h2>
+<div class="box">
+<button class="btn primary block" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nova inspeção</button>
+<div class="two"><button class="btn secondary" type="button">Salvar rascunho</button><button class="btn danger" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Descartar</button></div>
+<div class="row"><button class="btn brand" type="button">Ver ações</button><button class="btn ghost" type="button">Cancelar</button><button class="btn primary loading" type="button">Salvando</button><button class="btn primary" type="button" disabled>Concluir</button></div>
+<div class="row"><button class="iconbtn" type="button" aria-label="Tirar foto"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></button><button class="iconbtn" type="button" aria-label="Voltar"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button></div>
+</div>
+<p>Uma ação primária por tela (verde). Destrutiva usa vermelho com ícone e texto, nunca só vermelho. Pressionado muda cor em 120 ms, sem mexer no tamanho.</p>
+
+<h2>7. Status</h2>
+<div class="box"><div class="row">
+<span class="chip ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Conforme</span>
+<span class="chip nc"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Não conforme</span>
+<span class="chip warn"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Vence em 2 dias</span>
+<span class="chip info"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Em andamento</span>
+<span class="chip na"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg>N/A</span></div></div>
+
+<h2>8. Item de checklist</h2>
+<p>O componente mais usado do app. Pergunta, resposta em três alvos de 48 px, observação e foto aparecem só quando a resposta é Não conforme (divulgação progressiva).</p>
+<div class="card item" id="demo-item">
+<div class="q">1.3 Extintores sinalizados e dentro da validade?</div>
+<div class="ans" role="group" aria-label="Resposta do item 1.3">
+<button class="c" type="button" aria-pressed="false"><svg class="ic sm" aria-hidden="true"><use href="#i-check"/></svg>Conforme</button>
+<button class="n" type="button" aria-pressed="true"><svg class="ic sm" aria-hidden="true"><use href="#i-x"/></svg>NC</button>
+<button class="a" type="button" aria-pressed="false"><svg class="ic sm" aria-hidden="true"><use href="#i-minus"/></svg>N/A</button></div>
+<div class="field"><label for="obs1">Observação</label><textarea class="in" id="obs1" placeholder="O que foi encontrado?"></textarea></div>
+<button class="photo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg>Anexar foto da evidência</button>
+</div>
+
+<h2>9. Formulário</h2>
+<div class="box">
+<div class="field"><label for="f1">Área inspecionada</label><select class="in" id="f1"><option>Manutenção</option><option>Almoxarifado</option></select><span class="hint">Escolha onde a inspeção acontece</span></div>
+<div class="field"><label for="f2">Responsável pela ação</label><input class="in" id="f2" aria-invalid="true" aria-describedby="e2" value=""><span class="err" id="e2"><svg class="ic sm" aria-hidden="true"><use href="#i-alert"/></svg>Informe o responsável para criar a ação</span></div>
+</div>
+<p>Rótulo sempre visível (nunca só placeholder), dica abaixo, erro junto ao campo com ícone e texto. Rascunho salvo automaticamente a cada resposta.</p>
+
+<h2>10. Navegação</h2>
+<div class="phone" id="demo-phone">
+<div class="appbar"><button class="iconbtn" type="button" aria-label="Voltar"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button><h4>Inspeção · Manutenção</h4></div>
+<div class="offline"><svg class="ic sm" aria-hidden="true"><use href="#i-cloud-off"/></svg>Sem conexão. Respostas salvas no aparelho</div>
+<div class="screen">
+<div class="card"><div class="prog"><div class="t"><span>Progresso</span><b class="tnum">12 de 20</b></div><div class="bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso da inspeção"><i style="--v:60%"></i></div></div></div>
+<div class="card"><div class="li"><span class="chip nc"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>NC</span><div class="grow"><b>Extintor sem lacre</b><span>Manutenção · item 1.3</span></div><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></div>
+<div class="li"><span class="chip ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>OK</span><div class="grow"><b>Saída de emergência livre</b><span>Manutenção · item 1.4</span></div><svg class="ic sm" aria-hidden="true"><use href="#i-chev"/></svg></div></div>
+</div>
+<div class="cta"><button class="btn primary block" type="button">Próximo item</button></div>
+<nav class="tabs" aria-label="Principal">
+<a class="tab" href="#topo" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Início</a>
+<a class="tab" href="#topo"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Inspeções</a>
+<a class="tab" href="#topo"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>Ações</a>
+<a class="tab" href="#topo"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>Perfil</a></nav>
+</div>
+<p>Barra inferior com 4 itens (máximo 5), item ativo com texto, ícone e marca superior. Botão de avançar fixo acima da barra, com respiro para a área segura do aparelho. Voltar sempre previsível; rascunho nunca se perde.</p>
+
+<h2>11. Indicadores e metas</h2>
+<div class="box">
+<div class="kpi"><span class="l">Conformidade no período</span><span class="v">88,6%</span><span class="d"><span class="chip nc"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>1,4 p.p. abaixo da meta</span></span></div>
+<div class="bullet" role="img" aria-label="Conformidade 88,6%, meta 90%, faixa de atenção entre 80% e 90%"><i style="--v:88.6%"></i><b></b></div>
+<div class="legend"><span>Abaixo de 80%: crítico</span><span>80 a 90%: atenção</span><span>90% ou mais: dentro da meta</span><span>Marca preta: meta 90%</span></div>
+</div>
+<p>Gráfico de meta (bullet): valor, meta e faixas, todos rotulados. Para tendência, linha com a meta tracejada; para comparação entre áreas, barras horizontais ordenadas; nunca pizza com mais de 4 fatias. Alternativa em tabela sempre disponível.</p>
+<div class="tw"><table class="t"><thead><tr><th>Área</th><th>Conformidade</th><th>Situação</th></tr></thead><tbody><tr><td>Manutenção</td><td class="tnum">72,2%</td><td><span class="chip nc"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>Crítico</span></td></tr><tr><td>Almoxarifado</td><td class="tnum">94,0%</td><td><span class="chip ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Na meta</span></td></tr></tbody></table></div>
+
+<h2>12. Folha inferior, aviso e estados</h2>
+<div class="phone scrimdemo"><div class="sheet"><div class="grab"></div><b>Concluir inspeção?</b><span style="color:var(--text-2)">2 itens não conformes vão gerar 2 ações.</span><button class="btn primary block" type="button">Concluir e gerar ações</button><button class="btn ghost block" type="button">Voltar ao checklist</button></div></div>
+<div style="height:var(--sp-3)"></div>
+<div class="toast" role="status"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Inspeção salva e sincronizada</div>
+<div class="box" style="margin-top:var(--sp-3)"><div class="empty"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg><b>Nenhuma inspeção hoje</b><span>Comece uma nova ou retome um rascunho.</span><button class="btn primary" type="button">Nova inspeção</button></div></div>
+<div class="box" style="margin-top:var(--sp-3)" aria-busy="true" aria-label="Carregando"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div>
+
+<h2>13. Regras rápidas</h2>
+<div class="two">
+<div class="do"><b>Faça</b><br>Ícone + palavra em todo status. Texto com contraste 4,5:1 ou mais. Foco visível. Respeitar área segura. Confirmar ações destrutivas.</div>
+<div class="dont"><b>Evite</b><br>Emoji como ícone. Status só por cor. Alvo menor que 48 px. Placeholder como rótulo. Gesto sem alternativa em botão. Animar largura/altura.</div></div>
+
+<h2>14. Checklist de entrega</h2>
+<ul>
+<li>Testado em 375 px e em paisagem; sem rolagem horizontal.</li>
+<li>Claro e escuro verificados separadamente.</li>
+<li>Tamanho de texto do sistema no máximo sem quebrar layout.</li>
+<li>Movimento reduzido respeitado (sem animação decorativa).</li>
+<li>Toda ação tem estado pressionado, desativado, carregando e erro.</li>
+<li>Leitor de tela: ordem igual à visual, botões de ícone com nome.</li>
+</ul>
+<p style="color:var(--text-3);font-size:var(--fs-sm)">Gerado com a skill ui-ux-pro-max (busca por produto, cor, UX, gráficos e tipografia), adaptado à paleta da empresa.</p>
+</main>
+<script>
+(()=>{const R=document.documentElement,css=()=>getComputedStyle(R);
+const sem=[["Fundo","--bg"],["Superfície","--surface"],["Texto","--text"],["Texto 2","--text-2"],["Texto 3","--text-3"],["Marca","--brand"],["Ação","--action"],["Conforme","--ok"],["Não conforme","--nc"],["Atenção","--warn"],["Informação","--info"],["N/A","--na"],["Borda de controle","--border-ctl"]];
+const pri=[["Azul 600","--p-blue-600"],["Azul 800","--p-blue-800"],["Azul claro","--p-blue-300"],["Verde 700","--p-green-700"],["Verde 600","--p-green-600"],["Vermelho 600","--p-red-600"],["Vermelho 500","--p-red-500"],["Amarelo 500","--p-amber-500"],["Laranja 500","--p-orange-500"],["Cinza 900","--p-gray-900"],["Cinza 600","--p-gray-600"],["Cinza 100","--p-gray-100"]];
+const fill=(id,L)=>{const el=document.getElementById(id);el.innerHTML="";L.forEach(([n,v])=>{const d=document.createElement("div"),i=document.createElement("i"),s=document.createElement("span"),b=document.createElement("b");i.style.setProperty("--c","var("+v+")");b.textContent=n;s.append(b,document.createTextNode(css().getPropertyValue(v).trim().toUpperCase()||v));d.append(i,s);el.append(d)})};
+const paint=()=>{fill("sw-sem",sem);fill("sw-pri",pri)};paint();
+const ic=[["check","Conforme"],["x","Não conforme"],["minus","N/A"],["alert","Atenção"],["camera","Foto"],["home","Início"],["clip","Inspeção"],["list","Ações"],["user","Perfil"],["shield","Segurança"],["clock","Prazo"],["cloud-off","Offline"]];
+const box=document.getElementById("icons");ic.forEach(([k,n])=>{const s=document.createElement("span");s.className="chip na";s.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+k+'"/></svg>'+n;box.append(s)});
+const t=document.getElementById("tema");t.addEventListener("click",()=>{const d=R.getAttribute("data-theme")==="dark";R.setAttribute("data-theme",d?"light":"dark");t.setAttribute("aria-pressed",String(!d));t.querySelector("span").textContent=d?"Tema escuro":"Tema claro";paint()});
+document.querySelectorAll(".ans button").forEach(b=>b.addEventListener("click",()=>{b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))}));
+})();
+</script>
+</body></html>
