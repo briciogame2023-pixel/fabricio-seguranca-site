@@ -238,5 +238,5 @@ button.ex-rk{cursor:pointer;transition:background var(--t-fast)}button.ex-rk:hov
 @media (prefers-reduced-motion:reduce){.pxe *,.pxe *::before,.pxe *::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}.pxe-boot{display:none}.pxe-aurora i{animation:none}}
 @media print{.pxe-aurora,.pxe-boot{display:none}.pxe .gcard,.pxe .ex-sit,.pxe .ex-strip{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-.ex-top{display:contents}
+.ex-top{display:flex;flex-direction:column}
 .ex-top>.ex-sit{order:-1}

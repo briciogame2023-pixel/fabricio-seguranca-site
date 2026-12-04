@@ -1,0 +1,203 @@
+/* ==========================================================================
+   NEON GLASS — opção B de identidade visual (Dark UI + Glassmorphism)
+   Camada só visual: redefine tokens e estiliza componentes por classe.
+   Nada de HTML/JS de negócio é tocado. Ligada com NEON=1 no build.
+   1 tokens · 2 fundo · 3 vidro (níveis) · 4 menus · 5 botões · 6 formulários
+   7 tabelas · 8 status · 9 gráficos · 10 modais · 11 movimento · 12 mobile
+   ========================================================================== */
+
+/* ---------- 1. TOKENS (a mesma identidade nos temas claro e escuro) ---------- */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --n-lime:#A3E600; --n-green:#39E600; --n-emerald:#00C878; --n-forest:#087A43;
+  --n-teal:#063B45; --n-deep:#041F2B; --n-graphite:#101D20; --n-graphite2:#172A2D;
+  --n-white:#FFFFFF; --n-ice:#DCE7E5; --n-gray:#91A6A5;
+  --n-cyan:#00D9FF; --n-blue:#168BDB; --n-yellow:#FFD43B; --n-red:#FF4D5A;
+  --n-btn:linear-gradient(135deg,#A3E600,#39E600,#00C878);
+
+  --bg:#041F2B; --card:rgba(8,48,55,.62); --surface-2:rgba(255,255,255,.05); --surface-3:rgba(255,255,255,.09); --panel2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.14); --line-strong:rgba(255,255,255,.28);
+  --ink:#FFFFFF; --ink2:#DCE7E5; --mute:#9DB1B0;
+  --accent:#A3E600; --accent-hover:#B8F01F; --accent-on:#041F2B; --accent-ink:#A3E600; --accent-bg:rgba(163,230,0,.14);
+  --btn:#39E600; --btn-hover:#5CF22A;
+  --ok:#5CF22A; --ok-bg:rgba(57,230,0,.14); --warn:#FFD43B; --warn-bg:rgba(255,212,59,.14); --danger:#FF7B85; --danger-bg:rgba(255,77,90,.16); --late:#FF4D5A;
+  --ok-fill:#39E600; --warn-fill:#FFD43B; --bad-fill:#FF4D5A;
+  --bar:rgba(255,255,255,.14); --bar2:#168BDB; --bar3:#00D9FF;
+  --graf:#0B4A56; --azul:#00D9FF; --azul-bg:rgba(0,217,255,.14); --na-bg:rgba(255,255,255,.08); --info:#00D9FF; --info-bg:rgba(0,217,255,.14);
+  --onbar:#041F2B;
+  --heat-bad:#FF4D5A; --heat-mid:#FFD43B; --heat-g0:#A3E600; --heat-g1:#39E600; --heat-g2:#00C878;
+  --sel:#39E600; --sel-on:#041F2B;
+  --glass:rgba(8,48,55,.55); --glass-strong:rgba(6,36,44,.78); --glass-line:rgba(255,255,255,.2);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.14); --glass-sh:0 12px 34px rgba(0,0,0,.34); --glass-sh-s:0 6px 18px rgba(0,0,0,.28);
+  --glass-blur:blur(18px) saturate(150%);
+  --r-sm:10px; --r-md:14px; --r-lg:18px;
+  color-scheme:dark;
+}
+
+/* ---------- 2. FUNDO ÚNICO (grafite + azul-petróleo, luz verde/azul, ondas) ---------- */
+body{background:var(--n-deep)}
+body::before{display:block!important;content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+   radial-gradient(760px 520px at 8% -6%,rgba(163,230,0,.20),transparent 70%),
+   radial-gradient(820px 600px at 100% 12%,rgba(0,217,255,.16),transparent 70%),
+   radial-gradient(900px 640px at 55% 112%,rgba(0,200,120,.20),transparent 70%),
+   linear-gradient(160deg,#101D20 0%,#063B45 48%,#041F2B 100%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'><g fill='none' stroke='%23A3E600' stroke-linecap='round'><path d='M-20 700 C 260 560 520 820 820 640 S 1300 520 1480 600' stroke-opacity='.28' stroke-width='1.4'/><path d='M-20 740 C 280 610 540 860 840 690 S 1300 570 1480 650' stroke-opacity='.16' stroke-width='1'/><path d='M-20 780 C 300 660 560 900 860 740 S 1300 620 1480 700' stroke-opacity='.10' stroke-width='1'/></g><g fill='none' stroke='%2300D9FF' stroke-opacity='.12'><path d='M1100 -20 L 1480 300'/><path d='M1180 -20 L 1480 230'/></g></svg>") center/cover no-repeat}
+
+/* ---------- 3. VIDRO EM NÍVEIS ---------- */
+/* nível 1 (destaque): hero, situação, modais, popovers */
+.ex-hero,.pxe .ex-hero,.ex-sit,.pxe .ex-sit,.modal .mbox,.pop,.pal-box{
+  background:linear-gradient(155deg,rgba(10,64,72,.76),rgba(6,40,48,.66))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important;
+  border:1px solid rgba(163,230,0,.30)!important;border-radius:var(--r-lg)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 40px rgba(0,0,0,.34),0 0 0 1px rgba(0,0,0,.2),0 0 28px rgba(163,230,0,.07)!important}
+/* nível 2 (padrão): cards, filtros, listas */
+main .gcard,main .card,main .kpi,main .fbox,main .acid,.pxe .gcard,.pxe .ex-f{
+  background:linear-gradient(155deg,rgba(9,52,60,.60),rgba(6,38,46,.52))!important;
+  -webkit-backdrop-filter:blur(16px) saturate(150%)!important;backdrop-filter:blur(16px) saturate(150%)!important;
+  border:1px solid rgba(255,255,255,.17)!important;border-radius:var(--r-lg)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 8px 28px rgba(0,0,0,.26)!important}
+/* nível 3 (discreto): indicadores dentro da faixa */
+main .ex-strip,.pxe .ex-strip{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:var(--r-lg)!important;
+  -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;box-shadow:0 8px 28px rgba(0,0,0,.24)}
+main .ex-strip .exk,.pxe .ex-strip .exk{background:rgba(6,40,48,.52)!important}
+/* cartões ganham uma linha de luz no topo e reagem ao ponteiro */
+main .gcard,.pxe .gcard,.pxe .ex-sit,main .card{position:relative;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+main .gcard::after,.pxe .gcard::after{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(163,230,0,.7),transparent);opacity:.55}
+@media (hover:hover) and (pointer:fine){
+  main .gcard:hover,.pxe .gcard:hover,main .card:hover{transform:translateY(-3px);border-color:rgba(163,230,0,.5)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 44px rgba(0,0,0,.4),0 0 24px rgba(163,230,0,.14)!important}}
+/* indicadores por significado (ponto + número) */
+.exk.ok .exk-v{color:var(--n-green)}.exk.is-late .exk-v{color:#FF7B85}
+.exk-v{text-shadow:0 0 18px rgba(163,230,0,.18)}
+.ex-sit.s-crit h3{color:#FF7B85}.ex-sit.s-aten h3{color:var(--n-yellow)}.ex-sit.s-ok h3{color:var(--n-green)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  main .gcard,main .card,.pxe .gcard,.ex-hero,.ex-sit,.modal .mbox,.pop,.pal-box{background:#0A353F!important}}
+@media (prefers-reduced-transparency:reduce){
+  main .gcard,main .card,main .kpi,main .fbox,.pxe .gcard,.ex-hero,.ex-sit,.modal .mbox,.pop,.pal-box,main .ex-strip{background:#0A353F!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* ---------- 4. MENUS ---------- */
+#drawer{background:linear-gradient(180deg,rgba(16,29,32,.82),rgba(6,40,48,.78))!important;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border-right:1px solid rgba(255,255,255,.16)!important;box-shadow:12px 0 40px rgba(0,0,0,.35)}
+.top,.trilha{background:rgba(10,30,36,.62)!important;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.14)!important}
+#drawer,.top,.trilha{--ink:#fff;--ink2:#DCE7E5;--mute:#9DB1B0;--line:rgba(255,255,255,.14);--card:rgba(255,255,255,.06)}
+#drawer .di{color:#fff;border:1px solid transparent;border-radius:12px;transition:background .2s,border-color .2s,box-shadow .2s}
+#drawer .di:hover{background:rgba(255,255,255,.08)}
+#drawer .dic,#drawer svg{color:#fff;stroke:currentColor}
+#drawer .di.on{background:linear-gradient(135deg,rgba(163,230,0,.30),rgba(0,200,120,.20));border-color:rgba(163,230,0,.55);color:#fff;
+  box-shadow:0 0 22px rgba(163,230,0,.20),inset 0 1px 0 rgba(255,255,255,.2)}
+#drawer .di.on .dic,#drawer .di.on svg{color:var(--n-lime);background:transparent}
+#drawer .sb-brand img{background:rgba(255,255,255,.96);border-radius:10px;padding:3px 5px}
+.trilha,.top{color:#fff}
+.top .busca,.top .tema,.top .sino,.top .cfg,.top .eu,.menu{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;border-radius:12px;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top svg{color:var(--n-lime)}
+
+/* ---------- 5. BOTÕES ---------- */
+.btn,.btn.ok{background:var(--n-btn)!important;color:#041F2B!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:12px;font-weight:600;
+  box-shadow:0 6px 20px rgba(57,230,0,.28),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s var(--ease),box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(57,230,0,.4),inset 0 1px 0 rgba(255,255,255,.5);filter:brightness(1.05)}
+.btn:active{transform:translateY(0) scale(.98);filter:brightness(.95)}
+.btn svg{color:#041F2B}
+.btn.alt,.btn.sm:not(.ok):not(.danger),.ftog,.voltar{background:rgba(255,255,255,.09)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.alt:hover,.btn.sm:not(.ok):not(.danger):hover{background:rgba(255,255,255,.16)!important;box-shadow:0 8px 22px rgba(0,0,0,.3),0 0 16px rgba(163,230,0,.18)}
+.btn.alt svg,.btn.sm:not(.ok):not(.danger) svg,.ftog svg{color:var(--n-lime)}
+.btn.danger{background:rgba(255,77,90,.18)!important;color:#FFC2C7!important;border:1px solid rgba(255,77,90,.6)!important;box-shadow:0 0 16px rgba(255,77,90,.18)}
+.btn.danger svg{color:#FF7B85}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.45;filter:saturate(.5);box-shadow:none;transform:none}
+/* seleção (segmentados, abas, chips): verde luminoso com texto escuro */
+body .seg button[aria-pressed="true"],body .seg button.on,body .stbtns button[aria-pressed="true"],body .stcards button[aria-pressed="true"],
+body .ex-tabs button[aria-pressed="true"],body .ftog[aria-expanded="true"],body .occarg .tipo[aria-pressed="true"],body .fchip{
+  background:var(--n-btn)!important;color:#041F2B!important;border-color:rgba(255,255,255,.4)!important;box-shadow:0 0 18px rgba(57,230,0,.35)}
+body .stcards button[aria-pressed="true"] span,body .stcards button[aria-pressed="true"] b,body .ex-tabs button[aria-pressed="true"] small,
+body .occarg .tipo[aria-pressed="true"] b,body .occarg .tipo[aria-pressed="true"] span{color:#041F2B}
+body .seg,body .ex-tabs{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:14px}
+body .seg button,body .ex-tabs button,body .stbtns button,body .stcards button{color:#fff;background:transparent;border-radius:10px}
+:focus-visible{outline:2px solid var(--n-lime);outline-offset:2px}
+
+/* ---------- 6. FORMULÁRIOS ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:12px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s,background .2s}
+input::placeholder,textarea::placeholder{color:#8FA5A6;opacity:1}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--n-lime)!important;box-shadow:0 0 0 3px rgba(163,230,0,.22),0 0 18px rgba(163,230,0,.2);background:rgba(255,255,255,.1)!important}
+select option{background:#0A2F38;color:#fff}
+label,.lbl{color:#fff}
+input[type=checkbox],input[type=radio]{accent-color:var(--n-green)}
+input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(1.4)}
+
+/* ---------- 7. TABELAS E LISTAS ---------- */
+table{background:transparent;color:#fff;border-collapse:separate;border-spacing:0}
+thead th,th{background:rgba(6,59,69,.78)!important;color:#fff;border-bottom:1px solid rgba(255,255,255,.2)}
+td{border-bottom:1px solid rgba(255,255,255,.1);color:var(--ink2)}
+tbody tr{transition:background .15s}tbody tr:hover{background:rgba(163,230,0,.08)}
+.rk li,.rk .r,.lista li{border-color:rgba(255,255,255,.1)}
+
+/* ---------- 8. STATUS ---------- */
+.chip,.badge,.pill,.tag{border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+.chip.ok,.badge.ok{background:rgba(57,230,0,.16);color:#7DF24E;border-color:rgba(57,230,0,.45);box-shadow:0 0 10px rgba(57,230,0,.14)}
+.chip.warn,.badge.warn{background:rgba(255,212,59,.16);color:#FFD43B;border-color:rgba(255,212,59,.45)}
+.chip.nc,.chip.late,.badge.late{background:rgba(255,77,90,.16);color:#FF8A93;border-color:rgba(255,77,90,.5)}
+.chip.info,.badge.info{background:rgba(0,217,255,.14);color:#4FE6FF;border-color:rgba(0,217,255,.4)}
+.chip.na,.badge.na{background:rgba(255,255,255,.08);color:#C3D2D1}
+
+/* ---------- 9. GRÁFICOS ---------- */
+.pxe-aurora i:nth-child(1){background:radial-gradient(circle,rgba(163,230,0,.28),transparent 65%)}
+.pxe-aurora i:nth-child(2){background:radial-gradient(circle,rgba(0,217,255,.22),transparent 65%)}
+.pxe-aurora i:nth-child(3){background:radial-gradient(circle,rgba(0,200,120,.26),transparent 65%)}
+.pxe .ex-line .ln{stroke:var(--n-lime)!important;filter:drop-shadow(0 0 7px rgba(163,230,0,.75))}
+.pxe .ex-line .pt,.pxe .ex-line .pulse{stroke:var(--n-lime)}.pxe .ex-line .pt.now{fill:var(--n-lime)}
+.pxe .ex-line .gl{stroke:rgba(255,255,255,.1)}.pxe .ex-line text{fill:#C3D2D1}
+.pxe .ex-line .meta{stroke:rgba(255,255,255,.5)}
+.pxe-ring{filter:drop-shadow(0 0 14px rgba(163,230,0,.35))}
+.pxe .ex-col .stk i.b1{background:linear-gradient(180deg,#00D9FF,#168BDB)}
+.pxe .ex-col .stk i.b2{background:linear-gradient(180deg,#00D9FF,#168BDB)}
+.pxe .ex-col .stk i.b3{background:linear-gradient(180deg,#A3E600,#00C878)}
+.pxe .ex-col.now .stk i.b1{background:linear-gradient(180deg,#A3E600,#39E600)}
+.px-tip{background:rgba(6,36,44,.85)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.pxe-delta.good{background:rgba(57,230,0,.16);color:#7DF24E;border:1px solid rgba(57,230,0,.4)}
+.pxe-delta.bad{background:rgba(255,77,90,.16);color:#FF8A93;border:1px solid rgba(255,77,90,.45)}
+
+/* ---------- 10. MODAIS E JANELAS ---------- */
+.modal{background:rgba(2,14,20,.66)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modal .mbox{animation:nModal .28s var(--ease) both}
+@keyframes nModal{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pop{box-shadow:0 22px 60px rgba(0,0,0,.55)!important}
+.pop button{color:#fff}.pop button:hover{background:rgba(163,230,0,.12)}
+
+/* ---------- 11. MOVIMENTO (esqueleto de carregamento + indicador do menu) ---------- */
+.mo-sk>*{opacity:0!important}.mo-sk{overflow:hidden}
+.mo-sk::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;--sk:rgba(255,255,255,.12);
+  background:linear-gradient(var(--sk),var(--sk)) 20px 22px/34% 12px no-repeat,linear-gradient(var(--sk),var(--sk)) 20px 50px/58% 22px no-repeat,
+   linear-gradient(var(--sk),var(--sk)) 20px 92px/84% 10px no-repeat,linear-gradient(var(--sk),var(--sk)) 20px 112px/72% 10px no-repeat,linear-gradient(var(--sk),var(--sk)) 20px 132px/64% 10px no-repeat}
+.mo-sk::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 30%,rgba(163,230,0,.28) 50%,transparent 70%);transform:translateX(-100%);animation:nBrilho 1.3s ease-in-out infinite}
+@keyframes nBrilho{to{transform:translateX(100%)}}
+.mo-in{animation:nEntra .52s var(--ease) both}.mo-in>*{animation:nConteudo .42s ease both}
+@keyframes nEntra{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}@keyframes nConteudo{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mo-sk::after{animation:none;opacity:0}.mo-sk>*{opacity:1!important}.mo-sk::before{display:none}.mo-in,.mo-in>*,.modal .mbox{animation:none}
+  main .gcard,.btn{transition:none}}
+@media print{.mo-sk>*{opacity:1!important}.mo-sk::before,.mo-sk::after{display:none}}
+
+/* ---------- 12. MOBILE: barra inferior em vidro escuro com indicador luminoso ---------- */
+.nav{--gl-ink:#fff}
+.nav .nav-in{position:relative;overflow:hidden;background:rgba(10,30,36,.62)!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;backdrop-filter:blur(22px) saturate(170%)!important;
+  border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 34px rgba(0,0,0,.5)}
+.nav button{position:relative;z-index:1;color:#fff!important;background:transparent!important}.nav button svg{stroke:currentColor}
+.nav .nav-in button[aria-current="page"]{color:var(--n-lime)!important;font-weight:600;background:transparent!important;border-color:transparent}
+.nav .nav-in button[aria-current="page"]::before{display:none}
+.nav-glass{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:20px;pointer-events:none;overflow:hidden;
+  background:linear-gradient(135deg,rgba(163,230,0,.28),rgba(0,200,120,.2));border:1px solid rgba(163,230,0,.6);
+  box-shadow:0 0 22px rgba(163,230,0,.3),inset 0 1px 0 rgba(255,255,255,.35);transform:var(--tx,none);
+  transition:transform 340ms cubic-bezier(.34,1.35,.5,1),width 340ms cubic-bezier(.34,1.35,.5,1)}
+.nav-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.5) 48%,transparent 66%);transform:translateX(-120%)}
+.nav-glass.brilho::after{animation:nGlass 520ms ease-out}@keyframes nGlass{to{transform:translateX(120%)}}
+.nav-glass.aperta{transform:var(--tx) scale(.94,.9)}
+@media (prefers-reduced-motion:reduce){.nav-glass{transition:none}.nav-glass.brilho::after{animation:none}}
+@media (max-width:760px){
+  main .gcard,.pxe .gcard,main .card{border-radius:16px!important}
+  .btn{min-height:48px}
+  table{display:block;overflow-x:auto}
+}

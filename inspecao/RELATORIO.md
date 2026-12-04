@@ -179,3 +179,9 @@ Base: versão ao vivo de 03/12 (que traz o Painel geral "estilo Dala", preservad
 ## Moderno interativo (vidro nos cards + carregamento ao rolar) — PRÉVIA
 - `moderno.css`: cards em vidro suave (blur 22 px, 50% de transparência) sobre fundo colorido; hover sobe 2 px e brilho segue o ponteiro; esqueleto de carregamento (`.mo-sk`).
 - `moderno.js`: IntersectionObserver revela cada card do painel ao entrar na tela (esqueleto → conteúdo, escalonado); re-arma após re-renderizações; respeita `prefers-reduced-motion`; garantia de 9 s para nunca ficar preso.
+
+## Opção B — Neon Glass (Dark UI) — PRÉVIA, não publicada
+- Camada `design/neon.css` ligada por `NEON=1 python3 tools/build.py` → `dist/inspecoes-ssma.neon*.html`. Não substitui nenhuma opção anterior (padrão, identidade, moderno, glassui seguem geráveis).
+- Só visual: tokens (paleta do prompt, tema escuro nos dois modos), fundo único com ondas verde-limão, vidro em 3 níveis, menus, botões em gradiente, formulários, tabelas, status, gráficos, modais, movimento (esqueleto ao rolar, indicador luminoso da barra inferior) e mobile.
+- HTML, JS de negócio, dados, permissões e navegação intactos. Reaproveita `moderno.js` (efeitos de carregamento/indicador), que só manipula classes.
+- `dashboard.css`: `.ex-top` agora `flex column` com a "Situação geral" primeiro, preservando a ordem original do build padrão.

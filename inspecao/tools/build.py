@@ -83,6 +83,8 @@ IDENT = os.environ.get('IDENTIDADE') == '1'   # prévia da identidade azul-marin
 css_new = (D/'tokens.css').read_text(encoding='utf8') + '\n' + (D/'componentes.css').read_text(encoding='utf8') + '\n' + (D/'dashboard.css').read_text(encoding='utf8')
 if IDENT: css_new += '\n' + (D/'identidade.css').read_text(encoding='utf8')
 MOD = os.environ.get('MODERNO') == '1'
+NEON = os.environ.get('NEON') == '1'
+if NEON: css_new += '\n' + (D/'neon.css').read_text(encoding='utf8')
 if MOD: css_new += '\n' + (D/'moderno.css').read_text(encoding='utf8')
 head = head.replace('</head>', '<style id="camada-design">\n'+css_new+'\n</style>\n</head>')
 # 4) shell novo: do <header class="top"> até o fim do <nav class="nav">…</nav>
@@ -90,7 +92,7 @@ a = body.index('<header class="top">'); b = body.index('</nav>', a) + len('</nav
 body = body[:a] + shell + body[b:]
 # 5) JS da camada de interface ao final do app
 luc_js = '<script>window.__LUC=' + json.dumps(LUC, ensure_ascii=False) + ';</script>\n'
-shell_js = '<script>\n' + (D/'shell.js').read_text(encoding='utf8') + '\n</script>\n<script>\n' + (D/'dashboard.js').read_text(encoding='utf8') + '\n</script>\n' + (('<script>\n' + (D/'identidade.js').read_text(encoding='utf8') + '\n</script>\n') if IDENT else '') + (('<script>\n' + (D/'moderno.js').read_text(encoding='utf8') + '\n</script>\n') if MOD else '')
+shell_js = '<script>\n' + (D/'shell.js').read_text(encoding='utf8') + '\n</script>\n<script>\n' + (D/'dashboard.js').read_text(encoding='utf8') + '\n</script>\n' + (('<script>\n' + (D/'identidade.js').read_text(encoding='utf8') + '\n</script>\n') if IDENT else '') + (('<script>\n' + (D/'moderno.js').read_text(encoding='utf8') + '\n</script>\n') if (MOD or NEON) else '')
 if GUI:
     luc_js += '<script>\n' + (R/'glass-ui/dist/glass-ilhas.js').read_text(encoding='utf8').replace('</script','<\\/script') + '\n</script>\n'
 if LG:
@@ -100,7 +102,7 @@ last = body.rindex('</body>')
 body = body[:last] + luc_js + shell_js + body[last:]
 out = head + '<body>' + body
 dist = R/'dist'; dist.mkdir(exist_ok=True)
-SUF = ('.identidade' if IDENT else '') + ('.moderno' if MOD else '') + ('.liquidglass' if LG else '') + ('.glassui' if GUI else '')
+SUF = ('.identidade' if IDENT else '') + ('.moderno' if MOD else '') + ('.neon' if NEON else '') + ('.liquidglass' if LG else '') + ('.glassui' if GUI else '')
 (dist/f'inspecoes-ssma{SUF}.html').write_text(out, encoding='utf8')
 print('gerado', dist/f'inspecoes-ssma{SUF}.html', f'{len(out)/1024:.0f} KB')
 
