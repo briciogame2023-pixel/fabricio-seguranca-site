@@ -1153,6 +1153,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .tipo b,.hubc b{color:var(--ink)}
 
+/* ===== Carteirinha em formato de CRACHÁ (visual apenas) =====
+   Duas faces verticais lado a lado (frente / verso), com fenda de cordão,
+   sem ícones nos treinamentos. Não altera dados nem a impressão em PDF. */
+.cart{grid-template-columns:repeat(auto-fit,minmax(270px,340px))!important;justify-content:center;gap:22px;margin:18px 0}
+.cart .cface{position:relative;display:flex;flex-direction:column;border-radius:20px;padding:38px 16px 16px;
+  box-shadow:0 14px 34px rgba(0,0,0,.28),0 2px 0 rgba(255,255,255,.6) inset;overflow:hidden;min-height:520px}
+.cart .cface::before{content:"";position:absolute;top:12px;left:50%;width:64px;height:11px;margin-left:-32px;border-radius:8px;
+  background:#0c1e2c;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.5)}
+.cart .cface::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#1F6FD1,#28a745)}
+.cart .ctop{flex-direction:column;gap:12px}
+.cart .clogo-w{min-height:0;flex:none}.cart .cface .clogo{max-width:190px;max-height:58px}
+.cart .cfoto{width:132px;height:164px;border-radius:12px;border-width:3px;box-shadow:0 4px 10px rgba(31,111,209,.25)}
+.cart .cband{margin:14px 0 8px;border-radius:8px;font-size:15px}
+.cart .cf{min-width:0}.cart .cf b{font-size:14px;padding:8px 6px;overflow-wrap:anywhere}.cart .c3{grid-template-columns:1fr 1fr 1fr}.cart .c3 .cf b{font-size:12.5px;padding:8px 2px}
+.cart .cface:not(.cback){justify-content:flex-start;padding-bottom:26px}
+.cart .cback .cbh{margin-bottom:10px}
+.cart .ctr{grid-template-columns:1fr auto;border-radius:8px;padding:7px 11px;font-size:12px}
+.cart .ctr i{display:none!important}
+.cart .cback .cleg{margin-top:auto;padding-top:10px;padding-bottom:6px}
+
 /* ==========================================================================
    Dashboard executivo e indicadores — Design System "Sentinela"
    Calmo, exato, atento a prazo. Neutros para estrutura, acento (--btn) para o
