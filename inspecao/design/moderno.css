@@ -1,0 +1,168 @@
+/* ==========================================================================
+   MODERNO — redesenho do painel (skills dashboard-design + unslop)
+   Direção: produto = painel de segurança do trabalho para gestores de planta.
+   Caráter: exato, calmo, direto. Mundo: instrumentos de campo e sinalização.
+   Momento: anel + curva de conformidade. Assinatura: faixa de semáforo na
+   lateral do painel de prioridades. Superfícies neutras, sólidas, linhas finas;
+   cor só no que importa (marca no menu/ação, vermelho/amarelo só em problema).
+   ========================================================================== */
+:root{
+  --m-bg:#F3F6F8; --m-card:#FFFFFF; --m-hair:rgba(10,42,63,.09); --m-hair2:rgba(10,42,63,.16);
+  --m-r-card:12px; --m-r-ctl:8px;
+}
+:root[data-theme="dark"]{--m-bg:#0E2535;--m-card:#143247;--m-hair:rgba(255,255,255,.09);--m-hair2:rgba(255,255,255,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--m-bg:#0E2535;--m-card:#143247;--m-hair:rgba(255,255,255,.09);--m-hair2:rgba(255,255,255,.18)}}
+:root{--bg:var(--m-bg);--line:var(--m-hair);--line-strong:var(--m-hair2)}
+:root[data-theme="dark"]{--card:#143247;--surface-2:#112B3E;--surface-3:#1B4160;--panel2:#1B4160}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#143247;--surface-2:#112B3E;--surface-3:#1B4160;--panel2:#1B4160}}
+
+/* superfícies calmas: sem aurora, sem lavagens de cor, sem vidro nos cards */
+body::before,.pxe-aurora{display:none!important}
+main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .acid,.pxe .gcard,.pxe .ex-sit,.pxe .ex-f{
+  background:var(--m-card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1px solid var(--m-hair)!important;border-radius:var(--m-r-card);box-shadow:none}
+main .ex-strip,.pxe .ex-strip{background:var(--m-hair)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--m-hair)!important;border-radius:var(--m-r-card)}
+main .ex-strip .exk,.pxe .ex-strip .exk{background:var(--m-card)!important}
+
+/* ritmo: conformidade grande à esquerda, prioridades à direita */
+.ex-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 16px}
+@media (min-width:1100px){.ex-top{grid-template-columns:minmax(0,1fr) 360px;align-items:stretch}.ex-top>.ex-sit{order:2}.ex-top>.ex-hero{order:1}}
+.ex-top>.ex-sit{margin:0}.ex-top>.ex-hero{margin:0}
+.pxe .ex-hero{padding:24px;gap:24px}
+@media (min-width:901px){.pxe .ex-hero{grid-template-columns:minmax(0,240px) minmax(0,1fr)}}
+@media (max-width:900px){.pxe .ex-hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1280px) and (min-width:1100px){.pxe .ex-hero{grid-template-columns:minmax(0,1fr)!important}}
+.ex-hero-r h4{font-size:16px;font-weight:500;margin:0 0 4px}
+.pxe-sub{font-size:13px;color:var(--mute)}
+
+/* painel de prioridades (antes "Situação geral"): lista curta com faixa de semáforo */
+.ex-top>.ex-sit{position:relative;padding:24px 24px 20px 28px;display:flex;flex-direction:column}
+.ex-top>.ex-sit::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--ok-fill)}
+.ex-top>.ex-sit.s-aten::before{background:var(--warn-fill)}.ex-top>.ex-sit.s-crit::before{background:var(--late)}
+.ex-top>.ex-sit .ex-eyebrow{font-size:12px;color:var(--mute)}
+.ex-top>.ex-sit h3{font-size:20px;font-weight:500;margin:4px 0 16px}
+.ex-top>.ex-sit.s-crit h3{color:var(--danger)}.ex-top>.ex-sit.s-aten h3{color:var(--warn)}.ex-top>.ex-sit.s-ok h3{color:var(--ok)}
+.ex-top>.ex-sit ul{grid-template-columns:minmax(0,1fr);gap:0}
+.ex-top>.ex-sit li{padding:12px 0 12px 20px;border-top:1px solid var(--m-hair);font-size:14px;line-height:1.5}
+.ex-top>.ex-sit li:first-child{border-top:0;padding-top:0}
+.ex-top>.ex-sit li::before{left:0;top:1.15em;width:8px;height:8px;border-radius:50%}
+.ex-top>.ex-sit li:first-child::before{top:.55em}
+.ex-top>.ex-sit li:nth-child(1)::before{background:var(--azul)}
+.ex-top>.ex-sit li:nth-child(2)::before{background:var(--late)}
+.ex-top>.ex-sit li:nth-child(3)::before{background:var(--warn-fill)}
+.ex-top>.ex-sit li:nth-child(n+4)::before{background:var(--bar2)}
+.ex-top>.ex-sit .ex-como{margin-top:auto;padding-top:12px}
+
+/* indicadores: só número, rótulo e referência (sem miniatura decorativa) */
+.pxe-spark{display:none}
+.exk{padding:20px}.exk-l{font-size:12px;color:var(--mute)}
+.exk-v{font-size:28px;font-weight:500;line-height:32px}
+.exk small{font-size:12px}
+.ex-nota{font-size:12px}
+.ex-h3{font-size:16px;font-weight:500;margin:32px 0 12px}
+
+/* títulos e rótulos dos cards */
+main .gcard h4,main .gcard h3,main .card h4{font-size:16px;font-weight:500;letter-spacing:0}
+.pxe-boot{display:none!important}
+
+/* controles: um raio só, seleção em verde da marca */
+main .btn,main .seg button,main .stbtns button,main .ex-tabs button,main .ex-fsel select,main .fchip{border-radius:var(--m-r-ctl)}
+main .seg,main .ex-tabs{border-radius:calc(var(--m-r-ctl) + 4px);background:var(--surface-3);padding:4px;gap:4px}
+main .seg button,main .ex-tabs button{border-radius:var(--m-r-ctl)}
+@media (prefers-reduced-motion:no-preference){main .gcard,main .btn{transition:background-color .15s ease,border-color .15s ease,color .15s ease}}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+
+/* ==========================================================================
+   Barra inferior (celular) em vidro transparente + indicador de vidro que
+   desliza até o botão selecionado (moderno.js posiciona o indicador).
+   ========================================================================== */
+.nav{--gl-bg:rgba(255,255,255,.46);--gl-edge:rgba(255,255,255,.75);--gl-ink:#0A2A3F;--gl-sel-bg:rgba(0,114,180,.2);--gl-sel-edge:rgba(0,114,180,.5);--gl-sel-ink:#004A78}
+:root[data-theme="dark"] .nav{--gl-bg:rgba(14,37,53,.5);--gl-edge:rgba(255,255,255,.28);--gl-ink:#F2F8FB;--gl-sel-bg:rgba(255,255,255,.18);--gl-sel-edge:rgba(255,255,255,.55);--gl-sel-ink:#FFFFFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav{--gl-bg:rgba(14,37,53,.5);--gl-edge:rgba(255,255,255,.28);--gl-ink:#F2F8FB;--gl-sel-bg:rgba(255,255,255,.18);--gl-sel-edge:rgba(255,255,255,.55);--gl-sel-ink:#FFFFFF}}
+.nav .nav-in{position:relative;overflow:hidden;background:var(--gl-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  border:1px solid var(--gl-edge);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12),0 14px 30px -12px rgba(0,40,80,.4)}
+.nav button{position:relative;z-index:1;color:var(--gl-ink);background:transparent;transition:color var(--dur-fast,120ms) ease}
+.nav button svg{stroke:currentColor;color:inherit}
+.nav .nav-in button{--ink:var(--gl-ink);--mute:var(--gl-ink)}
+/* selecionado: o texto fica no tom do vidro; o fundo é o indicador deslizante */
+.nav .nav-in button[aria-current="page"]{background:transparent;color:var(--gl-sel-ink);font-weight:600;border-color:transparent}
+.nav .nav-in button[aria-current="page"]::before{display:none}
+.nav .plus svg{width:20px;height:20px;stroke-width:1.6}
+.nav-glass{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:20px;pointer-events:none;overflow:hidden;
+  background:var(--gl-sel-bg);border:1px solid var(--gl-sel-edge);
+  -webkit-backdrop-filter:blur(8px) saturate(1.6);backdrop-filter:blur(8px) saturate(1.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -6px 12px rgba(255,255,255,.12),0 6px 14px -6px rgba(0,60,110,.45);
+  transform:var(--tx,none);transition:transform 340ms cubic-bezier(.34,1.35,.5,1),width 340ms cubic-bezier(.34,1.35,.5,1)}
+.nav-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%)}
+.nav-glass.brilho::after{animation:glassBrilho 520ms ease-out}
+@keyframes glassBrilho{to{transform:translateX(120%)}}
+.nav-glass.aperta{transform:var(--tx) scale(.94,.9)}
+.nav-glass::before{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.nav .nav-in{background:var(--shell,#0072B4)}.nav{--gl-ink:#fff;--gl-sel-ink:#fff;--gl-sel-bg:rgba(255,255,255,.22)}}
+@media (prefers-reduced-transparency:reduce){.nav .nav-in{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}}
+@media (prefers-reduced-motion:reduce){.nav-glass{transition:none}.nav-glass.brilho::after{animation:none}}
+
+/* ==========================================================================
+   VIDRO SUAVE NOS CARDS + CARREGAMENTO AO ROLAR + REAÇÃO AO PONTEIRO
+   (substitui os cards sólidos acima; o fundo colorido dá o que o vidro mostra)
+   ========================================================================== */
+body::before{display:block!important;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(560px 460px at 12% 10%,rgba(0,174,234,.42),transparent 70%),
+   radial-gradient(600px 500px at 92% 30%,rgba(0,204,87,.34),transparent 70%),
+   radial-gradient(520px 420px at 52% 58%,rgba(109,206,245,.38),transparent 70%),
+   radial-gradient(640px 520px at 30% 108%,rgba(0,204,87,.26),transparent 70%)}
+:root[data-theme="dark"] body::before{background:
+   radial-gradient(520px 420px at 8% 6%,rgba(0,134,193,.46),transparent 70%),
+   radial-gradient(560px 460px at 96% 22%,rgba(0,165,81,.30),transparent 70%),
+   radial-gradient(640px 520px at 40% 108%,rgba(0,114,180,.40),transparent 70%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body::before{background:
+   radial-gradient(520px 420px at 8% 6%,rgba(0,134,193,.46),transparent 70%),
+   radial-gradient(560px 460px at 96% 22%,rgba(0,165,81,.30),transparent 70%),
+   radial-gradient(640px 520px at 40% 108%,rgba(0,114,180,.40),transparent 70%)}}
+
+main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .acid,.pxe .gcard,.pxe .ex-sit,.pxe .ex-f{
+  position:relative;
+  background-color:color-mix(in srgb,var(--card) 50%,transparent)!important;
+  background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,var(--glow,0)),transparent 62%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.8)!important;backdrop-filter:blur(22px) saturate(1.8)!important;
+  border:1px solid color-mix(in srgb,#fff 60%,var(--m-hair))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 28px -14px rgba(0,60,100,.3)!important;
+  transition:transform var(--dur-base,200ms) cubic-bezier(.2,0,0,1),box-shadow var(--dur-base,200ms) ease}
+:root[data-theme="dark"] :is(main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,.pxe .gcard,.pxe .ex-sit,.pxe .ex-f){
+  border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px -14px rgba(0,0,0,.55)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,.pxe .gcard,.pxe .ex-sit,.pxe .ex-f){
+  border-color:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px -14px rgba(0,0,0,.55)!important}}
+main .ex-strip,.pxe .ex-strip{background:color-mix(in srgb,var(--card) 36%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;border:1px solid color-mix(in srgb,#fff 55%,var(--m-hair))!important}
+main .ex-strip .exk,.pxe .ex-strip .exk{background:color-mix(in srgb,var(--card) 58%,transparent)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,.pxe .gcard,.pxe .ex-sit{background-color:var(--m-card)!important}}
+@media (prefers-reduced-transparency:reduce){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,.pxe .gcard,.pxe .ex-sit,.pxe .ex-strip{background-color:var(--m-card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* reação: o card sobe de leve e um brilho segue o ponteiro (só com mouse) */
+@media (hover:hover) and (pointer:fine){
+  main .gcard:hover,.pxe .gcard:hover,main .card:hover,.pxe .ex-sit:hover{--glow:.38;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 36px -16px rgba(0,60,100,.4)!important}
+  :root[data-theme="dark"] :is(main .gcard,.pxe .gcard,main .card,.pxe .ex-sit):hover{--glow:.12}
+}
+
+/* carregamento em esqueleto: aparece quando o card entra na tela */
+.mo-sk>*{opacity:0!important}
+.mo-sk{overflow:hidden}
+.mo-sk::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:
+   linear-gradient(var(--sk),var(--sk)) 20px 22px/34% 12px no-repeat,
+   linear-gradient(var(--sk),var(--sk)) 20px 50px/58% 22px no-repeat,
+   linear-gradient(var(--sk),var(--sk)) 20px 92px/84% 10px no-repeat,
+   linear-gradient(var(--sk),var(--sk)) 20px 112px/72% 10px no-repeat,
+   linear-gradient(var(--sk),var(--sk)) 20px 132px/64% 10px no-repeat;
+  --sk:color-mix(in srgb,var(--ink) 11%,transparent)}
+.mo-sk::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-100%);animation:moBrilho 1.2s ease-in-out infinite}
+@keyframes moBrilho{to{transform:translateX(100%)}}
+.mo-in{animation:moEntra 520ms cubic-bezier(.2,0,0,1) both}
+.mo-in>*{animation:moConteudo 420ms ease both}
+@keyframes moEntra{from{transform:translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes moConteudo{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.mo-sk::after{animation:none;transform:none;opacity:.0}.mo-in,.mo-in>*{animation:none}.mo-sk>*{opacity:1}.mo-sk::before{display:none}}
+@media print{.mo-sk>*{opacity:1!important}.mo-sk::before,.mo-sk::after{display:none}}

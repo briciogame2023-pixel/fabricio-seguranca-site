@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Inspeções SSMA — tokens do design system (mobile-first)
+   Camadas: 1) primitivos da marca  2) tokens semânticos (claro/escuro)
+   3) escala (espaço, raio, tipo, movimento). Componentes só usam tokens semânticos.
+   ========================================================================== */
+:root{
+  /* 1. primitivos da marca (paleta da empresa) */
+  --p-blue-600:#0072B4; --p-blue-700:#006A99; --p-blue-800:#005A8F; --p-blue-500:#0086C1; --p-blue-300:#6DCEF5; --p-blue-100:#DDF0FA;
+  --p-green-600:#00A551; --p-green-700:#007A38; --p-green-400:#4FE08A; --p-green-100:#DDF5E7; --p-green-900:#0F4A38;
+  --p-red-600:#B8141E; --p-red-500:#EC1C24; --p-red-300:#FF8F93; --p-red-100:#FDE3E4; --p-red-900:#4A2431;
+  --p-amber-500:#FCB813; --p-amber-700:#7A4A00; --p-amber-300:#FCC956; --p-amber-100:#FFF1CC; --p-amber-900:#4A3A10;
+  --p-orange-500:#F48120;
+  --p-gray-50:#F2F7FA; --p-gray-100:#E6F0F6; --p-gray-200:#D9E6EE; --p-gray-500:#7A93A5; --p-gray-600:#496578; --p-gray-700:#2D4A5E; --p-gray-900:#0A2A3F;
+
+  /* 3. escala */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  --r-ctl:8px; --r-card:12px; --r-sheet:20px; --r-pill:999px;
+  --touch:48px;                 /* alvo mínimo de toque (Android 48dp; iOS 44pt coberto) */
+  --icon:24px; --icon-sm:20px; --icon-stroke:1.75;
+  --f-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --fs-xs:12px; --fs-sm:14px; --fs-base:16px; --fs-lg:18px; --fs-xl:22px; --fs-2xl:28px; --fs-display:40px;
+  --lh-tight:1.2; --lh-base:1.5;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600;
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:300ms; --ease:cubic-bezier(.2,0,0,1);
+  --z-nav:20; --z-sheet:40; --z-toast:60;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+/* 2. semânticos — claro */
+:root{
+  --bg:var(--p-gray-50); --surface:#FFFFFF; --surface-2:var(--p-gray-100);
+  --border:var(--p-gray-200); --border-ctl:var(--p-gray-500);   /* borda de controle ≥ 3:1 */
+  --text:var(--p-gray-900); --text-2:var(--p-gray-700); --text-3:var(--p-gray-600);
+  --brand:var(--p-blue-600); --brand-strong:var(--p-blue-800); --on-brand:#FFFFFF; --brand-soft:var(--p-blue-100);
+  --action:var(--p-green-700); --action-press:#006030; --on-action:#FFFFFF;
+  --ok:var(--p-green-700); --ok-bg:var(--p-green-100); --ok-fill:var(--p-green-600);
+  --nc:var(--p-red-600); --nc-bg:var(--p-red-100); --nc-fill:var(--p-red-500);
+  --warn:var(--p-amber-700); --warn-bg:var(--p-amber-100); --warn-fill:var(--p-amber-500);
+  --info:var(--p-blue-600); --info-bg:var(--p-blue-100);
+  --na:var(--p-gray-600); --na-bg:var(--p-gray-100);
+  --focus:var(--p-blue-600); --scrim:rgba(10,42,63,.56);
+  --shadow-sheet:0 -8px 32px rgba(0,50,80,.18);
+  color-scheme:light;
+}
+/* escuro (valores próprios, nunca herdados do claro) */
+:root[data-theme="dark"]{
+  --bg:#0E2535; --surface:#143247; --surface-2:#1B4160;
+  --border:rgba(255,255,255,.14); --border-ctl:#6FA0BF;
+  --text:#F2F8FB; --text-2:#D0E3EE; --text-3:#A9C6D8;
+  --brand:var(--p-blue-300); --brand-strong:#8FE5FF; --on-brand:#06293D; --brand-soft:#1B4160;
+  --action:var(--p-green-600); --action-press:#00B85A; --on-action:#04251A;
+  --ok:var(--p-green-400); --ok-bg:var(--p-green-900); --ok-fill:var(--p-green-600);
+  --nc:var(--p-red-300); --nc-bg:var(--p-red-900); --nc-fill:var(--p-red-500);
+  --warn:var(--p-amber-300); --warn-bg:var(--p-amber-900); --warn-fill:var(--p-amber-500);
+  --info:var(--p-blue-300); --info-bg:#1B4160;
+  --na:var(--text-3); --na-bg:#1B4160;
+  --focus:var(--p-blue-300); --scrim:rgba(0,12,22,.72);
+  --shadow-sheet:0 -8px 32px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E2535; --surface:#143247; --surface-2:#1B4160; --border:rgba(255,255,255,.14); --border-ctl:#6FA0BF;
+  --text:#F2F8FB; --text-2:#D0E3EE; --text-3:#A9C6D8; --brand:var(--p-blue-300); --brand-strong:#8FE5FF; --on-brand:#06293D; --brand-soft:#1B4160;
+  --action:var(--p-green-600); --action-press:#00B85A; --on-action:#04251A;
+  --ok:var(--p-green-400); --ok-bg:var(--p-green-900); --nc:var(--p-red-300); --nc-bg:var(--p-red-900);
+  --warn:var(--p-amber-300); --warn-bg:var(--p-amber-900); --info:var(--p-blue-300); --info-bg:#1B4160; --na:var(--text-3); --na-bg:#1B4160;
+  --focus:var(--p-blue-300); --scrim:rgba(0,12,22,.72); --shadow-sheet:0 -8px 32px rgba(0,0,0,.5); color-scheme:dark;
+}}
+@media (prefers-reduced-motion:reduce){:root{--dur-fast:0ms;--dur-base:0ms;--dur-slow:0ms}}
+/* texto grande do sistema: nada fixo em px de altura */
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fw-regular) var(--fs-base)/var(--lh-base) var(--f-sans);-webkit-text-size-adjust:100%}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:2px}

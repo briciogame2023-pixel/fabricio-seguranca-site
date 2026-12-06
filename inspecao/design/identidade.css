@@ -1,0 +1,131 @@
+/* ==========================================================================
+   IDENTIDADE VISUAL — paleta da empresa (azul + verde)
+   Camada final: só redefine variáveis de tema. --brand-* é a fonte única das
+   cores da marca (módulos, dashboards, cards, gráficos, menus, formulários).
+   Azul = estrutura (menu, topo, informação); verde = ação/seleção/sucesso;
+   laranja, amarelo e vermelho ficam para gráficos e alertas.
+   ========================================================================== */
+:root{
+  --brand-blue-1:#00AEEA; --brand-blue-2:#009ED9; --brand-blue-3:#0093C6;
+  --brand-pale-blue-1:#8FE5FF; --brand-pale-blue-2:#6DCEF5; --brand-pale-blue-3:#43C1E8;
+  --brand-dark-blue-1:#0086C1; --brand-dark-blue-2:#0072B4; --brand-dark-blue-3:#006A99;
+  --brand-dark-green-1:#00CC57; --brand-dark-green-2:#00A551; --brand-dark-green-3:#00993E;
+  --brand-pale-green-1:#D6D625; --brand-pale-green-2:#ACC32B; --brand-pale-green-3:#83AA24;
+  --brand-orange-1:#F4A321; --brand-orange-2:#F48120; --brand-orange-3:#EA5F00;
+  --brand-yellow-1:#FCC956; --brand-yellow-2:#FCB813; --brand-yellow-3:#FF9F06;
+  --brand-red-1:#EA521C; --brand-red-2:#EC1C24; --brand-red-3:#D31C29;
+  --brand-gray-1:#EDEDED; --brand-gray-2:#CCCCCC; --brand-gray-3:#77787B; --brand-gray-4:#575759;
+  /* apelidos usados pelo painel executivo */
+  --brand-primary:#0072B4; --brand-secondary:#0086C1; --brand-deep:#006A99;
+  --brand-green:#00A551; --brand-green-light:#00CC57; --brand-green-soft:#ACC32B;
+  --brand-white:#FFFFFF; --brand-bg-light:#F2F7FA; --brand-gray:#77787B;
+  --sem-success:#00A551; --sem-warning:#FCB813; --sem-danger:#EC1C24; --sem-info:#0093C6; --sem-neutral:#77787B;
+}
+/* ---------- tema claro ---------- */
+:root{
+  --bg:#F2F7FA; --card:#FFFFFF; --surface-2:#F7FBFD; --surface-3:#E6F0F6; --panel2:#E6F0F6;
+  --line:#D9E6EE; --line-strong:#AFC6D4;
+  --ink:#0A2A3F; --ink2:#2D4A5E; --mute:#496578;
+  --accent:#00A551; --accent-hover:#009447; --accent-on:#04251A;
+  --accent-ink:#007A38; --accent-bg:#DDF5E7; --btn:#00A551; --btn-hover:#009447;
+  --ok:#007A38; --ok-bg:#DDF5E7; --warn:#7A4A00; --warn-bg:#FFF1CC; --danger:#B8141E; --danger-bg:#FDE3E4; --late:#EC1C24;
+  --ok-fill:#00A551; --warn-fill:#FCB813; --bad-fill:#EC1C24;
+  --bar:#C5DDE9; --bar2:#7FB5D1; --bar3:#006A99;
+  --graf:#0086C1;
+  --sel:#007A38; --sel-hover:#006A30; --sel-on:#FFFFFF; --azul:#0072B4; --azul-bg:#DDF0FA; --na-bg:#E6F0F6; --info:#0072B4; --info-bg:#DDF0FA;
+  --heat-bad:#EC1C24; --heat-mid:#FCB813; --heat-g0:#ACC32B; --heat-g1:#00CC57; --heat-g2:#00A551;
+  --glass-sh:0 12px 32px -12px rgba(0,60,90,.28),0 1px 2px rgba(0,60,90,.08);
+  --glass-sh-s:0 4px 12px -4px rgba(0,60,90,.2);
+}
+/* ---------- tema escuro ---------- */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F3045; --card:#17496A; --surface-2:#133B56; --surface-3:#1F5C84; --panel2:#1F5C84;
+  --line:#2C6A92; --line-strong:#4488B3; --ink:#F2F8FB; --ink2:#D0E3EE; --mute:#A9C6D8;
+  --accent:#00A551; --accent-hover:#00B85A; --accent-on:#04251A; --accent-ink:#4FE08A; --accent-bg:#0F4A38; --btn:#00CC57; --btn-hover:#1FD96B;
+  --ok:#4FE08A; --ok-bg:#0F4A38; --warn:#FCC956; --warn-bg:#4A3A10; --danger:#FF8F93; --danger-bg:#4A2431; --late:#EC1C24;
+  --ok-fill:#00A551; --warn-fill:#FCB813; --bad-fill:#EC1C24; --bar:#1F5C84; --bar2:#6DB4D8; --bar3:#8FE5FF;
+  --graf:#1F5C84; --azul:#6DCEF5; --azul-bg:#1F5C84; --na-bg:#1F5C84; --info:#6DCEF5; --info-bg:#1F5C84;
+  --sel:#007A38; --sel-hover:#006A30; --sel-on:#FFFFFF;
+  --glass-sh:0 12px 32px -10px rgba(0,20,35,.45),0 1px 2px rgba(0,20,35,.25);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --bg:#0F3045; --card:#17496A; --surface-2:#133B56; --surface-3:#1F5C84; --panel2:#1F5C84;
+  --line:#2C6A92; --line-strong:#4488B3; --ink:#F2F8FB; --ink2:#D0E3EE; --mute:#A9C6D8;
+  --accent:#00A551; --accent-hover:#00B85A; --accent-on:#04251A; --accent-ink:#4FE08A; --accent-bg:#0F4A38; --btn:#00CC57; --btn-hover:#1FD96B;
+  --ok:#4FE08A; --ok-bg:#0F4A38; --warn:#FCC956; --warn-bg:#4A3A10; --danger:#FF8F93; --danger-bg:#4A2431; --late:#EC1C24;
+  --ok-fill:#00A551; --warn-fill:#FCB813; --bad-fill:#EC1C24; --bar:#1F5C84; --bar2:#6DB4D8; --bar3:#8FE5FF;
+  --graf:#1F5C84; --azul:#6DCEF5; --azul-bg:#1F5C84; --na-bg:#1F5C84; --info:#6DCEF5; --info-bg:#1F5C84;
+  --sel:#007A38; --sel-hover:#006A30; --sel-on:#FFFFFF;
+  --glass-sh:0 12px 32px -10px rgba(0,20,35,.45),0 1px 2px rgba(0,20,35,.25);--glass-sh-s:0 4px 12px -4px rgba(0,0,0,.4);
+}
+/* menu lateral, topo, trilha e barra inferior: azul da marca */
+#drawer,.top,.trilha,.nav{
+  --shell:#0072B4; --shell-azul:#0072B4;
+  --card:#0A7DBF; --surface-2:#1488CB; --surface-3:#2A97D6; --line:rgba(255,255,255,.24); --line-strong:rgba(255,255,255,.38);
+  --ink:#FFFFFF; --ink2:#F4FAFE; --mute:#EAF4FB; --accent-ink:#D9F27A; --accent-bg:#007A38; --btn:#D9F27A;
+  --glass:color-mix(in srgb,#2A97D6 45%,transparent); --glass-strong:color-mix(in srgb,var(--shell) 98%,transparent); --glass-line:rgba(255,255,255,.24);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.2); --glass-sh-s:none; --glass-sh:0 12px 32px -12px rgba(0,50,80,.5);
+  color:var(--ink);
+}
+:root[data-theme="dark"] :is(#drawer,.top,.trilha,.nav){--shell:#005A8F;--shell-azul:#005A8F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(#drawer,.top,.trilha,.nav){--shell:#005A8F;--shell-azul:#005A8F}}
+.top,.trilha{background:color-mix(in srgb,var(--shell) 98%,transparent)}
+#drawer{background:color-mix(in srgb,var(--shell) 98%,transparent)}
+.nav-in{background:color-mix(in srgb,var(--shell) 98%,transparent)}
+/* logo SIM sobre fundo claro dentro do menu marinho */
+.sb-brand img{background:#fff;border-radius:8px;padding:2px 4px}
+/* fundo da área central: azul-marinho muito suave por trás dos cards translúcidos */
+body::before{background:
+  radial-gradient(900px 520px at 8% -8%,color-mix(in srgb,var(--brand-green) 14%,transparent),transparent 70%),
+  radial-gradient(900px 560px at 100% 4%,color-mix(in srgb,var(--brand-deep) 22%,transparent),transparent 70%),
+  radial-gradient(800px 500px at 50% 110%,color-mix(in srgb,var(--brand-secondary) 16%,transparent),transparent 70%)}
+/* cards e gráficos com leve transparência (área central) */
+main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .ex-strip,main .acid{
+  background:color-mix(in srgb,var(--card) 74%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
+  border:1px solid color-mix(in srgb,var(--line-strong) 55%,transparent)}
+main .ex-strip{background:color-mix(in srgb,var(--line-strong) 45%,transparent)}
+main .ex-strip .exk{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.pxe .gcard,.pxe .ex-sit,.pxe .ex-f{background:color-mix(in srgb,var(--card) 70%,transparent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .acid{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){main .gcard,main .card,main .kpi,main .fbox,main .ex-sit,main .ex-strip,main .acid{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* aurora do painel executivo: verde e azul da marca */
+.pxe-aurora i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--brand-green) 34%,transparent),transparent 65%)}
+.pxe-aurora i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--sem-info) 26%,transparent),transparent 65%)}
+.pxe-aurora i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,var(--brand-deep) 40%,transparent),transparent 65%)}
+.pxe .ex-line .ln{stroke:var(--brand-green)}
+.pxe .ex-line .pt{stroke:var(--brand-green)}.pxe .ex-line .pt.now{fill:var(--brand-green)}
+.pxe .ex-line .pulse{stroke:var(--brand-green)}
+.pxe .ex-rk.lead .t i{background:var(--brand-green)}
+.pxe .ex-sl .sw.a,.pxe .ex-col .stk i.b2{background:var(--sem-info)}
+.pxe .ex-sl .sw.c,.pxe .ex-col .stk i.b3{background:var(--brand-green)}
+.pxe .ex-col .stk i.b1{background:var(--brand-deep)}.pxe .ex-col.now .stk i.b1{background:var(--brand-green)}
+.pxe .ex-leg i.b2{background:var(--sem-info)}.pxe .ex-leg i.b3{background:var(--brand-green)}
+.pxe-boot-in svg{color:var(--brand-green)}.pxe-boot-bar i{background:var(--brand-green)}
+/* paleta nas configurações */
+.pal-sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 12px 12px}
+.pal-sw div{display:grid;gap:4px;font-size:11px;line-height:1.3;color:var(--ink2)}
+.pal-sw i{display:block;height:28px;border-radius:6px;border:1px solid var(--line-strong);background:var(--c)}
+.pal-sw b{font-weight:600;color:var(--ink);font-size:11px}
+
+/* botões selecionáveis: verde mais escuro (--sel), texto branco */
+body .seg button[aria-pressed="true"],body .seg button.on,body .stbtns button[aria-pressed="true"],body .stcards button[aria-pressed="true"],
+body .ex-tabs button[aria-pressed="true"],body .ftog[aria-expanded="true"],body .occarg .tipo[aria-pressed="true"],body .fchip{
+  background:var(--sel);color:var(--sel-on);border-color:var(--sel);box-shadow:none}
+body .stcards button[aria-pressed="true"] span,body .stcards button[aria-pressed="true"] b{color:var(--sel-on)}
+body .seg button[aria-pressed="true"]:hover,body .ex-tabs button[aria-pressed="true"]:hover{background:var(--sel-hover)}
+body .ex-tabs button[aria-pressed="true"] small{color:#fff}
+body .occarg .tipo[aria-pressed="true"] b,body .occarg .tipo[aria-pressed="true"] span{color:var(--sel-on)}
+body .occarg .tipo[aria-pressed="true"] .n{background:#fff;color:var(--sel)}
+#drawer .di.on,.nav button[aria-current="page"]{background:var(--sel);color:#fff;border-color:rgba(255,255,255,.55)}
+#drawer .di.on .dic{background:rgba(255,255,255,.2);color:#fff}
+.nav button[aria-current="page"]{border-radius:12px}.nav button[aria-current="page"]::before{display:none}
+
+/* fundo de formas planas para o vidro (só existe quando as ilhas de vidro estão ligadas) */
+#gl-fundo{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;--gl-f1:#BFEBD2;--gl-f2:#BDE5F5;--gl-f3:#DCEFB4;--gl-f4:#C6E8F6}
+#gl-fundo i{position:absolute;border-radius:50%}#gl-fundo b{position:absolute;transform:rotate(-8deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #gl-fundo{--gl-f1:#0B5C7A;--gl-f2:#0A6A93;--gl-f3:#0B5A45;--gl-f4:#0E5C86}}
+:root[data-theme="dark"] #gl-fundo{--gl-f1:#0B5C7A;--gl-f2:#0A6A93;--gl-f3:#0B5A45;--gl-f4:#0E5C86}
+/* texto legível sobre vidro escuro (tema escuro) */
+:root[data-theme="dark"] .btn.ok[data-glass-ready],:root[data-theme="dark"] .btn.ok[data-glass-tone="dark"]{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.ok[data-glass-ready]{color:#fff}}

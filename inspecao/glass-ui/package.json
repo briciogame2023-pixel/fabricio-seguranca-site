@@ -1,0 +1,9 @@
+{
+  "name": "inspecoes-glass-ui",
+  "private": true,
+  "type": "module",
+  "description": "Ilhas de vidro (Liquid Glass UI, MIT) para o app Inspeções SSMA. Arquivos de kit/ são cópias literais de bilalgursen/liquid-glass.",
+  "scripts": { "build": "esbuild src/ilhas.tsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=dist/glass-ilhas.js" },
+  "dependencies": { "react": "^19.2.8", "react-dom": "^19.2.8" },
+  "devDependencies": { "esbuild": "^0.28.0", "@types/react": "^19.2.18", "@types/react-dom": "^19.2.4" }
+}
